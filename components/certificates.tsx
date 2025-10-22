@@ -42,7 +42,7 @@ export default function Certificates() {
     },
     {
       name: "Microsoft Hands-on Workshop on AI Agents",
-      issuer: "Microsoft & TECHNEST",
+      issuer: "Microsoft",
       date: "08/28/2025",
       duration: "Workshop Participation",
       credentialId: "MICROSOFT-AI-AGENTS",
