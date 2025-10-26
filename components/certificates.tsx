@@ -126,7 +126,7 @@ export default function Certificates() {
 
               <div className="p-6">
                 <div className="flex items-start gap-3 mb-4">
-                  <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-6 h-6 text-primary mt-0.5" />
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold">{cert.name}</h3>
                     <p className="text-sm text-primary font-medium">{cert.issuer}</p>

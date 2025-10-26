@@ -25,7 +25,7 @@ export default function Projects() {
       description:
         "An innovative banking frontend solution developed collaboratively. Features frontend design and looks for banking operations.",
       technologies: ["React", "Node.js"],
-      link: "https://modernbank-smoky.vercel.app/",
+      link: "https://modern-bank-gold.vercel.app/",
       github: "https://github.com/Keys-3/Modern_bank",
       image: "/modernbank.png",
     },
