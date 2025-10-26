@@ -11,7 +11,7 @@ export default function Certificates() {
       credentialId: "GBXPGFRc",
       credentialUrl: "https://www.credly.com/go/GBXPGFRc",
       image:
-        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Microsoft%20workshop%20-0V3jRUv2QiU3O5rUHXEg6h9HccrUoy.jpg",
+        "/aws.png",
     },
     {
       name: "Deep Dive into Java with Oracle Academy",
@@ -20,7 +20,7 @@ export default function Certificates() {
       duration: "Certificate of Attendance",
       credentialId: "ORACLE-JAVA-2025",
       credentialUrl: "#",
-      image: "/oracle-java-certificate.jpg",
+      image: "/Java.png",
     },
     {
       name: "Generative AI Literacy",
@@ -29,7 +29,7 @@ export default function Certificates() {
       duration: "Professional Development",
       credentialId: "25021074003",
       credentialUrl: "#",
-      image: "/nasscom-ai-certificate.jpg",
+      image: "/GenerativeAI.png",
     },
     {
       name: "MongoDB's Document Model",
@@ -38,7 +38,7 @@ export default function Certificates() {
       duration: "36 hours",
       credentialId: "E8iRZSi6",
       credentialUrl: "https://www.credly.com/go/E8iRZSi6",
-      image: "/mongodb-certificate.jpg",
+      image: "/MDBdocument.png",
     },
     {
       name: "Microsoft Hands-on Workshop on AI Agents",
@@ -48,7 +48,7 @@ export default function Certificates() {
       credentialId: "MICROSOFT-AI-AGENTS",
       credentialUrl: "#",
       image:
-        "https://drive.google.com/file/d/1X28lkZhUF1qTNC9W58f4bpeMIW0hReGS/view?usp=drive_link",
+        "MSworkshop.jpg",
     },
     {
       name: "BuildwithDelhi 2.0 - Top 40 Achievement",
@@ -58,7 +58,27 @@ export default function Certificates() {
       credentialId: "HACKWITHINDIA-TOP40",
       credentialUrl: "#",
       image:
-        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Microsoft%20Hackathon%20-gPFTLJKQwo2f7FyQBjmBsi9ESCkWhx.jpg",
+        "/Microsoft.jpg",
+    },
+    {
+      name: "GitHub Copilot Workshop",
+      issuer: "IEEE",
+      date: "08/28/2025",
+      duration: "Workshop Participation",
+      credentialId: "IEEE",
+      credentialUrl: "#",
+      image:
+        "Copilot.png",
+    },
+    {
+      name: "Cloud Practitioner Workshop",
+      issuer: "Aspire",
+      date: "08/28/2025",
+      duration: "Workshop Participation",
+      credentialId: "AWS",
+      credentialUrl: "#",
+      image:
+        "cloud.png",
     },
     {
       name: "MongoDB Specialized Courses Bundle",
@@ -67,7 +87,7 @@ export default function Certificates() {
       duration: "12 Courses Completed",
       credentialId: "MONGODB-BUNDLE",
       credentialUrl: "#",
-      image: "/mongodb-courses.jpg",
+      image: "/MDBbunddle.png",
       courses: [
         "Introduction to MongoDB",
         "Getting Started with MongoDB Atlas",
