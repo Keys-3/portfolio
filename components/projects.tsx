@@ -9,7 +9,7 @@ export default function Projects() {
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       link: "https://aztec-six.vercel.app",
       github: "https://github.com/Keys-3/Aztec",
-      image: "/aztec.png",
+      image: "/Aztec.png",
     },
     {
       title: "SmartMines",
@@ -30,7 +30,7 @@ export default function Projects() {
       image: "/modernbank.png",
     },
     {
-      title: "ModernBank",
+      title: "Dummy_Webpage",
       description:
         "A frontend design developed by self. Features new react and node features that explores the frameworks in detail .",
       technologies: ["React", "Node.js"],
