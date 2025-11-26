@@ -10,8 +10,7 @@ export default function Certificates() {
       duration: "20 hours",
       credentialId: "GBXPGFRc",
       credentialUrl: "https://www.credly.com/go/GBXPGFRc",
-      image:
-        "/aws.png",
+      image:"/aws.png",
     },
     {
       name: "Deep Dive into Java with Oracle Academy",
@@ -47,8 +46,7 @@ export default function Certificates() {
       duration: "Workshop Participation",
       credentialId: "MICROSOFT-AI-AGENTS",
       credentialUrl: "#",
-      image:
-        "MSworkshop.jpg",
+      image:"MSworkshop.jpg",
     },
     {
       name: "BuildwithDelhi 2.0 - Top 40 Achievement",
@@ -57,8 +55,7 @@ export default function Certificates() {
       duration: "Hackathon Achievement",
       credentialId: "HACKWITHINDIA-TOP40",
       credentialUrl: "#",
-      image:
-        "/Microsoft.jpg",
+      image:"/Microsoft.jpg",
     },
     {
       name: "GitHub Copilot Workshop",
@@ -67,8 +64,7 @@ export default function Certificates() {
       duration: "Workshop Participation",
       credentialId: "IEEE",
       credentialUrl: "#",
-      image:
-        "Copilot.png",
+      image:"Copilot.png",
     },
     {
       name: "Cloud Practitioner Workshop",
@@ -77,8 +73,16 @@ export default function Certificates() {
       duration: "Workshop Participation",
       credentialId: "AWS",
       credentialUrl: "#",
-      image:
-        "cloud.png",
+      image:"cloud.png",
+    },
+    {
+      name: "AWS Academy Generative AI Founddations.",
+      issuer: "AWS Academy",
+      date: "11/26/2025",
+      duration: "12 Hours",
+      credentialId: "AWS",
+      credentialUrl: "https://www.credly.com/go/GBXPGFRc",
+      image:"AWS_AI.png",
     },
     {
       name: "MongoDB Specialized Courses Bundle",
