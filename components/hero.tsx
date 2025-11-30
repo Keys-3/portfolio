@@ -1,6 +1,7 @@
 "use client"
 
-import { Github, Linkedin, Mail, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { LeetCode } from "@/components/icons/leetcode";
 
 interface HeroProps {
   scrollToSection: (id: string) => void
@@ -61,6 +62,15 @@ export default function Hero({ scrollToSection }: HeroProps) {
           >
             <Github size={20} />
             <span className="text-sm font-medium">GitHub</span>
+          </a>
+          <a
+            href="https://leetcode.com/u/b4R0PKPXUD/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+          >
+            <LeetCode size={20} />
+            <span className="text-sm font-medium">LeetCode</span>
           </a>
         </div>
       </div>
