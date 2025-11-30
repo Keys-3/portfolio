@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'My App',
-  description: 'Created by Me',
+  description: 'Created by Myself',
   generator: 'portfolio.app',
 }
 
