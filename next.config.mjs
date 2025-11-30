@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  "scripts": {
-  "build": "NEXT_IGNORE_ESLINT=1 next build"
-},
   typescript: {
     ignoreBuildErrors: true,
   },
