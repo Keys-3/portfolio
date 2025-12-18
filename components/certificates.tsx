@@ -1,7 +1,12 @@
-import { CheckCircle, ExternalLink } from "lucide-react"
+"use client"
+
+import { CheckCircle, ExternalLink, X } from "lucide-react"
 import Image from "next/image"
+import { useState } from "react"
+import * as Dialog from "@radix-ui/react-dialog"
 
 export default function Certificates() {
+  const [selectedCert, setSelectedCert] = useState<string | null>(null)
   const certificates = [
     {
       name: "AWS Academy Cloud Foundations",
@@ -128,7 +133,10 @@ export default function Certificates() {
               key={index}
               className="bg-background rounded-lg overflow-hidden border border-border hover:border-primary/50 transition-colors group"
             >
-              <div className="relative h-48 w-full overflow-hidden bg-muted">
+              <div
+                className="relative h-48 w-full overflow-hidden bg-muted cursor-pointer"
+                onClick={() => setSelectedCert(cert.image || "/placeholder.svg")}
+              >
                 <Image
                   src={cert.image || "/placeholder.svg"}
                   alt={cert.name}
@@ -176,6 +184,28 @@ export default function Certificates() {
           ))}
         </div>
       </div>
+
+      <Dialog.Root open={!!selectedCert} onOpenChange={(open) => !open && setSelectedCert(null)}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50" />
+          <Dialog.Content className="fixed left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] bg-background rounded-lg p-6 shadow-lg max-w-4xl w-[90vw] max-h-[90vh] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] z-50">
+            <div className="relative w-full h-full flex items-center justify-center">
+              {selectedCert && (
+                <Image
+                  src={selectedCert}
+                  alt="Certificate"
+                  width={800}
+                  height={600}
+                  className="max-w-full max-h-[80vh] w-auto h-auto object-contain"
+                />
+              )}
+            </div>
+            <Dialog.Close className="absolute top-4 right-4 p-1 hover:bg-muted rounded-full transition-colors">
+              <X className="w-6 h-6" />
+            </Dialog.Close>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </section>
   )
 }
