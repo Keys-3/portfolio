@@ -85,6 +85,15 @@ export default function Certificates() {
       image:"AWS_AI.png",
     },
     {
+      name: "Smart India Hackathon 2025 - Participant",
+      issuer: "IPEC",
+      date: "09/12/2025",
+      duration: "24 Hours",
+      credentialId: "SIH",
+      credentialUrl: "#",
+      image:"SIH.jpg",
+    },
+    {
       name: "MongoDB Specialized Courses Bundle",
       issuer: "MongoDB University",
       date: "08/03/2025",
