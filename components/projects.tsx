@@ -1,6 +1,11 @@
+"use client"
+
 import { ExternalLink, Github } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Projects() {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const projects = [
     {
       title: "Aztec",
@@ -43,9 +48,17 @@ export default function Projects() {
   return (
     <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-balance animate-fade-in-up">Featured Projects</h2>
+        <h2
+          ref={titleRef}
+          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+        >
+          Featured Projects
+        </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 animate-stagger">
+        <div
+          ref={containerRef}
+          className={`grid md:grid-cols-2 gap-8 ${containerVisible ? "animate-stagger" : ""}`}
+        >
           {projects.map((project, index) => (
             <div
               key={index}

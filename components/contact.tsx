@@ -1,6 +1,11 @@
+"use client"
+
 import { Mail, Phone, Linkedin, Github } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Contact() {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const contactInfo = {
     email: "prithvis3804@gmail.com",
     phone: "+91 9315786260",
@@ -13,13 +18,18 @@ export default function Contact() {
     <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4 text-balance animate-fade-in-up">Get In Touch</h2>
+          <h2
+            ref={titleRef}
+            className={`text-4xl font-bold mb-4 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+          >
+            Get In Touch
+          </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto animate-stagger">
+        <div ref={containerRef} className={`grid md:grid-cols-2 gap-8 max-w-2xl mx-auto ${containerVisible ? "animate-stagger" : ""}`}>
           <a
             href={`mailto:${contactInfo.email}`}
             className="bg-background rounded-lg p-8 border border-border hover:border-primary/50 hover:shadow-lg transition-all group cursor-pointer"

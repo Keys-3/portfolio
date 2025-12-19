@@ -2,14 +2,21 @@
 
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { LeetCode } from "@/components/icons/leetcode";
+import { useParallax } from "@/hooks/useScrollAnimation";
 
 interface HeroProps {
   scrollToSection: (id: string) => void
 }
 
 export default function Hero({ scrollToSection }: HeroProps) {
+  const { ref: parallaxRef, offset } = useParallax(0.3)
+
   return (
-    <section className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background">
+    <section
+      ref={parallaxRef}
+      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background"
+      style={{ transform: `translateY(${offset * 0.1}px)` }}
+    >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12 animate-fade-in-up">
           <h2 className="text-5xl sm:text-6xl font-bold mb-6 text-balance">

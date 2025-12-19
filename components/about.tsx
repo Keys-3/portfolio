@@ -1,11 +1,24 @@
+"use client"
+
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
+
 export default function About() {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: contentRef, isVisible: contentVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: skillsRef, isVisible: skillsVisible } = useScrollAnimation({ threshold: 0.2 })
+
   return (
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-balance animate-fade-in-up">About Me</h2>
+        <h2
+          ref={titleRef}
+          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+        >
+          About Me
+        </h2>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 animate-slide-in-left">
+          <div ref={contentRef} className={`space-y-6 scroll-slide-in-left ${contentVisible ? "animate-visible" : ""}`}>
             <p className="text-lg text-muted-foreground leading-relaxed">
               To obtain a challenging position where I can utilize my skills in the given department and contribute to
               the growth of the organization while gaining professional experience.
@@ -21,7 +34,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="bg-muted rounded-lg p-8 space-y-4 animate-slide-in-right">
+          <div ref={skillsRef} className={`bg-muted rounded-lg p-8 space-y-4 scroll-slide-in-right ${skillsVisible ? "animate-visible" : ""}`}>
             <h3 className="text-2xl font-semibold mb-6">Skills & Expertise</h3>
             <div className="space-y-3">
               {[

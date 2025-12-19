@@ -146,3 +146,89 @@ html {
 .animate-stagger > *:nth-child(n + 6) {
   animation-delay: 0.6s;
 }
+
+@keyframes parallaxMove {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(var(--parallax-offset, 0));
+  }
+}
+
+@keyframes scrollFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scrollSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scrollScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scroll-fade-in {
+  animation: scrollFadeIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-slide-in-left {
+  animation: scrollSlideInLeft 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-slide-in-right {
+  animation: scrollSlideInRight 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-scale-in {
+  animation: scrollScaleIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-visible {
+  animation-play-state: running !important;
+  opacity: 1 !important;
+}
+
+.parallax-element {
+  will-change: transform;
+}
+
+.sticky-section {
+  position: relative;
+}

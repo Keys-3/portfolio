@@ -4,9 +4,12 @@ import { CheckCircle, ExternalLink, X } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null)
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const certificates = [
     {
       name: "AWS Academy Cloud Foundations",
@@ -125,9 +128,14 @@ export default function Certificates() {
   return (
     <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-balance animate-fade-in-up">Certificates & Achievements</h2>
+        <h2
+          ref={titleRef}
+          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+        >
+          Certificates & Achievements
+        </h2>
 
-        <div className="grid md:grid-cols-2 gap-6 animate-stagger">
+        <div ref={containerRef} className={`grid md:grid-cols-2 gap-6 ${containerVisible ? "animate-stagger" : ""}`}>
           {certificates.map((cert, index) => (
             <div
               key={index}

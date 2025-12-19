@@ -1,6 +1,11 @@
+"use client"
+
 import { Award } from "lucide-react"
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Achievements() {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const achievements = [
     {
       title: "SmartMines Development",
@@ -19,9 +24,14 @@ export default function Achievements() {
   return (
     <section id="achievements" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-balance animate-fade-in-up">Achievements</h2>
+        <h2
+          ref={titleRef}
+          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+        >
+          Achievements
+        </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 animate-stagger">
+        <div ref={containerRef} className={`grid md:grid-cols-2 gap-8 ${containerVisible ? "animate-stagger" : ""}`}>
           {achievements.map((achievement, index) => (
             <div key={index} className="bg-muted rounded-lg p-8 hover:bg-muted/80 transition-colors">
               <div className="flex items-start gap-4">

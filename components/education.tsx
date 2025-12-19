@@ -1,4 +1,11 @@
+"use client"
+
+import { useScrollAnimation } from "@/hooks/useScrollAnimation"
+
 export default function Education() {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
+
   const education = [
     {
       degree: "Bachelor of Technology in Computer Science",
@@ -11,9 +18,14 @@ export default function Education() {
   return (
     <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold mb-12 text-balance animate-fade-in-up">Education</h2>
+        <h2
+          ref={titleRef}
+          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+        >
+          Education
+        </h2>
 
-        <div className="space-y-8 animate-stagger">
+        <div ref={containerRef} className={`space-y-8 ${containerVisible ? "animate-stagger" : ""}`}>
           {education.map((edu, index) => (
             <div
               key={index}
