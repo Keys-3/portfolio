@@ -14,14 +14,14 @@ export default function Hero({ scrollToSection }: HeroProps) {
   return (
     <section
       ref={parallaxRef}
-      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background"
+      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-primary/5 to-background"
       style={{ transform: `translateY(${offset * 0.1}px)` }}
     >
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12 animate-fade-in-up">
           <h2 className="text-5xl sm:text-6xl font-bold mb-6 text-balance">
             Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="bg-linearw-to-r from-primary to-accent bg-clip-text text-transparent">
               Prithvi Singh Tanwar
             </span>
           </h2>
