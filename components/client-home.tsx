@@ -9,6 +9,7 @@ import Achievements from "@/components/achievements"
 import Certificates from "@/components/certificates"
 import Projects from "@/components/projects"
 import Contact from "@/components/contact"
+import Snowfall from "react-snowfall"
 
 export function ClientHome() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -21,6 +22,7 @@ export function ClientHome() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <Snowfall />
       <Header scrollToSection={scrollToSection} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
       <main>
