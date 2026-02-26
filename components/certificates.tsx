@@ -126,62 +126,71 @@ export default function Certificates() {
   ]
 
   return (
-    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
+    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-violet-600/5 to-background">
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-violet-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Certificates & Achievements
         </h2>
+        <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
+          Professional credentials and continuous learning milestones
+        </p>
 
         <div ref={containerRef} className={`grid md:grid-cols-2 gap-6 ${containerVisible ? "animate-stagger" : ""}`}>
           {certificates.map((cert, index) => (
             <div
               key={index}
-              className="bg-background rounded-lg overflow-hidden border border-border hover:border-primary/50 transition-colors group"
+              className="group relative bg-background rounded-lg overflow-hidden border border-violet-400/40 hover:border-violet-400/60 hover:shadow-md hover:shadow-violet-500/20 transition-all duration-300 cursor-pointer story-emerge hover:scale-105"
             >
+              {/* Image Container */}
               <div
-                className="relative h-48 w-full overflow-hidden bg-muted cursor-pointer"
+                className="relative h-48 w-full overflow-hidden bg-muted"
                 onClick={() => setSelectedCert(cert.image || "/placeholder.svg")}
               >
                 <Image
                   src={cert.image || "/placeholder.svg"}
                   alt={cert.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
-              <div className="p-6">
+              {/* Content */}
+              <div className="relative z-10 p-6">
                 <div className="flex items-start gap-3 mb-4">
-                  <CheckCircle className="w-6 h-6 text-primary mt-0.5" />
+                  <div className="p-1.5 bg-violet-500/20 rounded-lg group-hover:bg-violet-500/30 transition-all">
+                    <CheckCircle className="w-5 h-5 text-violet-400 group-hover:scale-110 transition-transform" />
+                  </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold">{cert.name}</h3>
-                    <p className="text-sm text-primary font-medium">{cert.issuer}</p>
+                    <h3 className="text-lg font-semibold group-hover:text-violet-400 transition-colors">{cert.name}</h3>
+                    <p className="text-sm text-violet-400 font-medium">{cert.issuer}</p>
                   </div>
                 </div>
-                <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>Date: {cert.date}</p>
-                  <p>Duration: {cert.duration}</p>
+                <div className="space-y-2 text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                  <p>📅 {cert.date}</p>
+                  <p>⏱️ {cert.duration}</p>
                   {cert.credentialUrl !== "#" && (
                     <a
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-primary hover:underline mt-2"
+                      className="inline-flex items-center gap-2 text-violet-400 hover:text-violet-300 font-medium mt-2 group/link"
                     >
-                      Verify Credential <ExternalLink className="w-4 h-4" />
+                      Verify Credential
+                      <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
                     </a>
                   )}
                 </div>
                 {cert.courses && (
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <p className="text-xs font-semibold text-muted-foreground mb-2">Courses Completed:</p>
+                  <div className="mt-4 pt-4 border-t border-border/60">
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">📚 Courses Completed:</p>
                     <ul className="text-xs space-y-1">
                       {cert.courses.map((course, i) => (
-                        <li key={i} className="text-muted-foreground">
-                          • {course}
+                        <li key={i} className="text-muted-foreground hover:text-foreground transition-colors group/course">
+                          <span className="group-hover/course:translate-x-1 transition-transform inline-block">✓</span> {course}
                         </li>
                       ))}
                     </ul>

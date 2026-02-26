@@ -1,6 +1,6 @@
 "use client"
 
-import { Github, Linkedin, Mail, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, Phone, ArrowRight } from "lucide-react"
 import { LeetCode } from "@/components/icons/leetcode"
 import { useParallax } from "@/hooks/useScrollAnimation"
 
@@ -9,55 +9,70 @@ interface HeroProps {
 }
 
 export default function Hero({ scrollToSection }: HeroProps) {
-  const { ref: parallaxRef, offset = 0 } = useParallax(0.3)
+  const { ref: parallaxRef, style: parallaxStyle } = useParallax(0.3)
 
   return (
-    <section
+    <section id="hero"
       ref={parallaxRef}
-      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-primary/5 to-background"
-      style={{ transform: `translateY(${offset * 0.1}px)` }}
+      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-600/10 via-indigo-500/5 to-background overflow-hidden"
+      style={parallaxStyle}
     >
-      <div className="max-w-6xl mx-auto">
+      {/* Decorative Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/15 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob" />
+        <div className="absolute top-40 right-10 w-72 h-72 bg-indigo-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000" />
+        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-blue-400/12 rounded-full mix-blend-multiply filter blur-3xl opacity-55 animate-blob animation-delay-4000" />
+      </div>
 
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Heading */}
-        <div className="text-center mb-12 animate-fade-in-up">
+        <div className="text-center mb-12 story-flow">
           
-          <h2 className="text-4xl sm:text-6xl font-bold mb-6 leading-tight">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
             Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
               Prithvi Singh Tanwar
             </span>
           </h2>
 
-          <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            A passionate developer crafting beautiful, functional digital experiences with modern web technologies
+          <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+            A <span className="text-foreground font-semibold">passionate full-stack developer</span> crafting beautiful, functional digital experiences with modern web technologies
           </p>
 
-          <button
-            onClick={() => scrollToSection("about")}
-            className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition active:scale-95"
-          >
-            Learn More
-          </button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button
+              onClick={() => scrollToSection("about")}
+              className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/40 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+            >
+              Explore My Work
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <a
+              href="/resume.pdf"
+              className="px-8 py-4 border-2 border-blue-400/50 text-foreground rounded-lg font-semibold hover:border-blue-400 hover:bg-blue-500/15 transition-all hover:scale-105"
+            >
+              Download Resume
+            </a>
+          </div>
 
         </div>
 
         {/* Contact Links */}
-        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-16 animate-stagger">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-20 animate-stagger">
 
           <a
             href="tel:+919315786260"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition hover:scale-105"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-indigo-600/20 border border-blue-400/50 text-foreground hover:from-blue-500/30 hover:to-indigo-600/30 hover:border-blue-400 transition-all hover:scale-105"
           >
-            <Phone size={20} />
-            <span className="text-sm font-medium">+91 9315786260</span>
+            <Phone size={20} className="text-blue-400" />
+            <span className="text-sm font-medium">Call Me</span>
           </a>
 
           <a
             href="mailto:prithvis3804@gmail.com"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition hover:scale-105"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-indigo-600/20 border border-blue-400/50 text-foreground hover:from-blue-500/30 hover:to-indigo-600/30 hover:border-blue-400 transition-all hover:scale-105"
           >
-            <Mail size={20} />
+            <Mail size={20} className="text-blue-400" />
             <span className="text-sm font-medium">Email</span>
           </a>
 
@@ -65,9 +80,9 @@ export default function Hero({ scrollToSection }: HeroProps) {
             href="https://linkedin.com/in/prithvi-singh-533a2129"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition hover:scale-105"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-indigo-600/20 border border-blue-400/50 text-foreground hover:from-blue-500/30 hover:to-indigo-600/30 hover:border-blue-400 transition-all hover:scale-105"
           >
-            <Linkedin size={20} />
+            <Linkedin size={20} className="text-blue-400" />
             <span className="text-sm font-medium">LinkedIn</span>
           </a>
 
@@ -75,9 +90,9 @@ export default function Hero({ scrollToSection }: HeroProps) {
             href="https://github.com/Keys-3"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition hover:scale-105"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-indigo-600/20 border border-blue-400/50 text-foreground hover:from-blue-500/30 hover:to-indigo-600/30 hover:border-blue-400 transition-all hover:scale-105"
           >
-            <Github size={20} />
+            <Github size={20} className="text-blue-400" />
             <span className="text-sm font-medium">GitHub</span>
           </a>
 
@@ -85,9 +100,9 @@ export default function Hero({ scrollToSection }: HeroProps) {
             href="https://leetcode.com/u/b4R0PKPXUD/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-muted hover:bg-muted/80 transition hover:scale-105"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500/20 to-indigo-600/20 border border-blue-400/50 text-foreground hover:from-blue-500/30 hover:to-indigo-600/30 hover:border-blue-400 transition-all hover:scale-105"
           >
-            <LeetCode size={20} />
+            <LeetCode size={20} className="text-blue-400" />
             <span className="text-sm font-medium">LeetCode</span>
           </a>
 

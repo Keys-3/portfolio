@@ -1,5 +1,6 @@
 "use client"
 
+import { Sparkles } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function About() {
@@ -8,18 +9,21 @@ export default function About() {
   const { ref: skillsRef, isVisible: skillsVisible } = useScrollAnimation({ threshold: 0.2 })
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-blue-600/5">
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-blue-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           About Me
         </h2>
+        <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
+          Developer, Problem Solver, Tech Enthusiast
+        </p>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div ref={contentRef} className={`space-y-6 scroll-slide-in-left ${contentVisible ? "animate-visible" : ""}`}>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+          <div ref={contentRef} className={`space-y-6 story-slideIn ${contentVisible ? "animate-visible" : ""}`}>
+            <p className="text-lg text-muted-foreground leading-relaxed hover:text-foreground transition-colors">
               To obtain a challenging position where I can utilize my skills in the given department and contribute to
               the growth of the organization while gaining professional experience.
             </p>
@@ -34,23 +38,33 @@ export default function About() {
             </p>
           </div>
 
-          <div ref={skillsRef} className={`bg-muted rounded-lg p-8 space-y-4 scroll-slide-in-right ${skillsVisible ? "animate-visible" : ""}`}>
-            <h3 className="text-2xl font-semibold mb-6">Skills & Expertise</h3>
-            <div className="space-y-3">
-              {[
-                "Problem-solving",
-                "Teamwork and collaboration",
-                "Critical thinking",
-                "Problem resolution",
-                "Flexible and adaptable",
-                "Calm under pressure",
-              ].map((skill) => (
-                <div key={skill} className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-primary rounded-full" />
-                  <span className="text-foreground">{skill}</span>
-                </div>
-              ))}
+          <div ref={skillsRef} className={`group relative p-8 rounded-lg border-2 bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border-blue-400/50 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 story-scaleReveal ${skillsVisible ? "animate-visible" : ""}`}>
+            <div className="absolute top-0 right-0 opacity-10 group-hover:opacity-20 transition-opacity">
+              <Sparkles className="w-12 h-12" />
             </div>
+            
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 mb-6">
+                <Sparkles className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
+                <h3 className="text-2xl font-semibold">Core Strengths</h3>
+              </div>
+              <div className="space-y-3">
+                {[
+                  "Problem-solving",
+                  "Teamwork and collaboration",
+                  "Critical thinking",
+                  "Problem resolution",
+                  "Flexible and adaptable",
+                  "Calm under pressure",
+                ].map((skill) => (
+                  <div key={skill} className="flex items-center gap-3 group/item">
+                    <div className="w-2 h-2 bg-blue-400 rounded-full group-hover/item:scale-150 transition-transform" />
+                    <span className="text-foreground font-medium group-hover/item:text-blue-400 transition-colors">{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-blue-500/0 to-indigo-600/0 group-hover:from-blue-500/10 group-hover:to-indigo-600/10 transition-all duration-300 pointer-events-none" />
           </div>
         </div>
       </div>

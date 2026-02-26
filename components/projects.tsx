@@ -15,6 +15,7 @@ export default function Projects() {
       link: "https://aztec-six.vercel.app",
       github: "https://github.com/Keys-3/Aztec",
       image: "/Aztec.png",
+      color: "from-indigo-500/20 to-blue-600/20 border-indigo-500/30",
     },
     {
       title: "SmartMines",
@@ -24,6 +25,7 @@ export default function Projects() {
       link: "https://smartmine.vercel.app/",
       github: "https://github.com/Keys-3/smartmine",
       image: "/smartmine.png",
+      color: "from-emerald-500/20 to-teal-600/20 border-emerald-500/30",
     },
     {
       title: "ModernBank",
@@ -33,6 +35,7 @@ export default function Projects() {
       link: "https://modern-bank-gold.vercel.app/",
       github: "https://github.com/Keys-3/Modern_bank",
       image: "/modernbank.png",
+      color: "from-red-500/20 to-rose-600/20 border-red-500/30",
     },
     {
       title: "Dummy_Webpage",
@@ -42,18 +45,22 @@ export default function Projects() {
       link: "https://dummy-website.vercel.app/",
       github: "https://github.com/Keys-3/Dummy-website",
       image: "/dummy.png",
+      color: "from-violet-500/20 to-purple-600/20 border-violet-500/30",
     },
   ]
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-600/5 to-background">
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-12 text-balance scroll-fade-in ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-indigo-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Featured Projects
         </h2>
+        <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
+          Showcasing innovation and technical excellence
+        </p>
 
         <div
           ref={containerRef}
@@ -62,45 +69,53 @@ export default function Projects() {
           {projects.map((project, index) => (
             <div
               key={index}
-              className="bg-muted rounded-lg overflow-hidden hover:shadow-lg transition-shadow border border-border hover:border-primary/50"
+              className={`group relative bg-background rounded-lg overflow-hidden border border-blue-400/40 hover:border-blue-400/60 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer story-scaleReveal hover:scale-105`}
             >
-              <div className="aspect-video bg-muted-foreground/10 overflow-hidden">
+              {/* Image Container */}
+              <div className="relative aspect-video bg-muted-foreground/10 overflow-hidden border-b border-border/60">
                 <img
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground mb-4">{project.description}</p>
+              {/* Content */}
+              <div className="relative z-10 p-6">
+                <h3 className="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">{project.title}</h3>
+                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{project.description}</p>
 
+                {/* Tech Stack Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.technologies.map((tech) => (
-                    <span key={tech} className="px-3 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
+                    <span 
+                      key={tech} 
+                      className="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs font-medium rounded-full border border-blue-400/40 group-hover:border-blue-400/60 group-hover:bg-blue-500/30 transition-all"
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
 
+                {/* Action Buttons */}
                 <div className="flex gap-3">
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all hover:scale-105 text-sm font-medium group/btn"
                   >
-                    <ExternalLink size={16} />
+                    <ExternalLink size={16} className="group-hover/btn:translate-x-1 transition-transform" />
                     View Live
                   </a>
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-muted text-foreground rounded-lg hover:bg-muted/80 transition-colors text-sm font-medium"
+                    className="flex items-center gap-2 px-4 py-2 bg-muted/50 text-foreground rounded-lg hover:bg-blue-500/10 border border-blue-400/30 hover:border-blue-400/50 transition-all hover:scale-105 text-sm font-medium group/btn"
                   >
-                    <Github size={16} />
+                    <Github size={16} className="group-hover/btn:translate-x-1 transition-transform" />
                     Code
                   </a>
                 </div>

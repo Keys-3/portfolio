@@ -7,6 +7,7 @@ import About from "@/components/about"
 import Education from "@/components/education"
 import Achievements from "@/components/achievements"
 import Certificates from "@/components/certificates"
+import Skills from "@/components/skills"
 import Projects from "@/components/projects"
 import Contact from "@/components/contact"
 
@@ -28,8 +29,10 @@ export function ClientHome() {
         <Hero scrollToSection={scrollToSection} />
         <About />
         <Education />
+        <Skills />
         <Achievements />
         <Certificates />
+        
         <Projects />
         <Contact />
       </main>
