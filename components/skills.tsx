@@ -54,11 +54,11 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-600/5 via-background to-background">
+    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.17 0.028 220) 0%, oklch(0.16 0.027 240) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-blue-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Skills & Expertise
         </h2>
@@ -75,15 +75,15 @@ export default function Skills() {
           {skillCategories.map((category) => (
             <div
               key={category.id}
-              className={`group relative p-6 rounded-lg border border-blue-400/40 bg-gradient-to-br from-blue-500/10 to-indigo-600/10 hover:from-blue-500/20 hover:to-indigo-600/20 hover:border-blue-400/60 transition-all duration-300 hover:shadow-md hover:shadow-blue-500/20 cursor-pointer overflow-hidden story-emerge`}
+              className={`group relative p-6 rounded-lg border border-cyan-400/40 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 hover:from-cyan-500/20 hover:to-purple-600/20 hover:border-cyan-400/60 transition-all duration-300 hover:shadow-md hover:shadow-cyan-500/20 cursor-pointer overflow-hidden story-emerge`}
             >
               {/* Background Gradient */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Content */}
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="text-blue-400 group-hover:scale-110 transition-transform">
+                  <div className="text-cyan-400 group-hover:scale-110 transition-transform">
                     {category.icon}
                   </div>
                   <h3 className="text-xl font-bold">{category.title}</h3>
@@ -94,7 +94,7 @@ export default function Skills() {
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-3 py-1 text-sm font-medium bg-blue-500/20 text-blue-300 rounded-full hover:bg-blue-500/30 transition-colors border border-blue-400/40"
+                      className="px-3 py-1 text-sm font-medium bg-cyan-500/20 text-cyan-300 rounded-full hover:bg-cyan-500/30 transition-colors border border-cyan-400/40"
                     >
                       {skill}
                     </span>

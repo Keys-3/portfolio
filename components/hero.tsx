@@ -3,6 +3,7 @@
 import { Github, Linkedin, Mail, Phone, ArrowRight } from "lucide-react"
 import { LeetCode } from "@/components/icons/leetcode"
 import { useParallax } from "@/hooks/useScrollAnimation"
+import { useTypingEffect } from "@/hooks/useTypingEffect"
 
 interface HeroProps {
   scrollToSection: (id: string) => void
@@ -10,12 +11,14 @@ interface HeroProps {
 
 export default function Hero({ scrollToSection }: HeroProps) {
   const { ref: parallaxRef, style: parallaxStyle } = useParallax(0.3)
+  const typedHeading = useTypingEffect("Hi, I'm Prithvi Singh Tanwar", 50)
+  const typedSubtitle = useTypingEffect("A passionate full-stack developer crafting beautiful, functional digital experiences with modern web technologies", 30)
 
   return (
     <section id="hero"
       ref={parallaxRef}
-      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-600/10 via-indigo-500/5 to-background overflow-hidden"
-      style={parallaxStyle}
+      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      style={{...parallaxStyle, background: "linear-gradient(180deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 100%)"}}
     >
       {/* Decorative Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -28,28 +31,28 @@ export default function Hero({ scrollToSection }: HeroProps) {
         {/* Heading */}
         <div className="text-center mb-12 story-flow">
           
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
-              Prithvi Singh Tanwar
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6 leading-tight min-h-24">
+            <span className="bg-gradient-to-r from-cyan-400 via-cyan-300 to-purple-500 bg-clip-text text-transparent">
+              {typedHeading}
             </span>
+            <span className="animate-pulse text-cyan-400">|</span>
           </h2>
 
-          <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
-            A <span className="text-foreground font-semibold">passionate full-stack developer</span> crafting beautiful, functional digital experiences with modern web technologies
+          <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed min-h-12">
+            <span className="text-foreground font-semibold">{typedSubtitle}</span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <button
               onClick={() => scrollToSection("about")}
-              className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-500/40 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+              className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/40 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
             >
               Explore My Work
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             <a
               href="/resume.pdf"
-              className="px-8 py-4 border-2 border-blue-400/50 text-foreground rounded-lg font-semibold hover:border-blue-400 hover:bg-blue-500/15 transition-all hover:scale-105"
+              className="px-8 py-4 border-2 border-cyan-400/50 text-foreground rounded-lg font-semibold hover:border-cyan-400 hover:bg-cyan-500/15 transition-all hover:scale-105"
             >
               Download Resume
             </a>

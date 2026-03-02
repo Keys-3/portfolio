@@ -17,11 +17,11 @@ export default function Education() {
   ]
 
   return (
-    <section id="education" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-600/5 to-background">
+    <section id="education" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.15 0.026 190) 0%, oklch(0.17 0.028 220) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-indigo-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Education
         </h2>
@@ -33,7 +33,7 @@ export default function Education() {
           {education.map((edu, index) => (
             <div
               key={index}
-              className="group relative bg-background rounded-lg p-8 border border-indigo-400/40 hover:border-indigo-400/60 hover:shadow-md hover:shadow-indigo-500/20 transition-all duration-300 overflow-hidden bg-gradient-to-br from-indigo-500/10 to-blue-600/10 hover:from-indigo-500/20 hover:to-blue-600/20 story-scaleReveal hover:scale-105"
+              className="group relative bg-background rounded-lg p-8 border border-cyan-400/40 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 overflow-hidden bg-gradient-to-br from-cyan-500/10 to-purple-600/10 hover:from-cyan-500/20 hover:to-purple-600/20 story-scaleReveal hover:scale-105"
             >
               {/* Background Gradient */}
               <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -41,13 +41,13 @@ export default function Education() {
               <div className="relative z-10">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
                   <div className="flex items-start gap-4">
-                    <GraduationCap className="w-8 h-8 text-indigo-400 flex-shrink-0 mt-1 group-hover:scale-110 transition-transform" />
+                    <GraduationCap className="w-8 h-8 text-cyan-400 flex-shrink-0 mt-1 group-hover:scale-110 transition-transform" />
                     <div>
                       <h3 className="text-2xl font-semibold text-foreground">{edu.degree}</h3>
-                      <p className="text-lg text-indigo-400 font-medium">{edu.institution}</p>
+                      <p className="text-lg text-cyan-400 font-medium">{edu.institution}</p>
                     </div>
                   </div>
-                  <span className="px-4 py-2 bg-indigo-500/20 text-indigo-400 text-sm font-semibold rounded-lg whitespace-nowrap">
+                  <span className="px-4 py-2 bg-cyan-500/20 text-cyan-400 text-sm font-semibold rounded-lg whitespace-nowrap">
                     {edu.year}
                   </span>
                 </div>

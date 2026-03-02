@@ -48,12 +48,12 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-600/5 to-background">
+    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.16 0.027 220) 0%, oklch(0.14 0.025 250) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2
             ref={titleRef}
-            className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-blue-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+            className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
           >
             Get In Touch
           </h2>
@@ -70,21 +70,21 @@ export default function Contact() {
                 key={contact.title}
                 href={contact.link}
                 {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group relative p-8 bg-gradient-to-br from-blue-500/10 to-indigo-600/10 rounded-lg border border-blue-400/40 hover:from-blue-500/20 hover:to-indigo-600/20 hover:border-blue-400/60 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer overflow-hidden story-emerge hover:scale-105`}
+                className={`group relative p-8 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 rounded-lg border border-cyan-400/40 hover:from-cyan-500/20 hover:to-purple-600/20 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 cursor-pointer overflow-hidden story-emerge hover:scale-105`}
               >
                 {/* Background Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
                 
                 {/* Content */}
                 <div className="relative z-10">
-                  <IconComponent className="w-8 h-8 text-blue-400 mb-4 group-hover:scale-110 group-hover:rotate-12 transition-transform" />
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-blue-400 transition-colors">{contact.title}</h3>
+                  <IconComponent className="w-8 h-8 text-cyan-400 mb-4 group-hover:scale-110 group-hover:rotate-12 transition-transform" />
+                  <h3 className="text-xl font-semibold mb-3 group-hover:text-cyan-400 transition-colors">{contact.title}</h3>
                   <p className="text-muted-foreground group-hover:text-foreground transition-colors break-all">{contact.value}</p>
                 </div>
 
                 {/* Arrow Icon */}
                 <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Send className="w-5 h-5 text-blue-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  <Send className="w-5 h-5 text-cyan-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </div>
               </a>
             )
@@ -93,11 +93,11 @@ export default function Contact() {
 
         {/* Footer CTA */}
         <div className="mt-16 text-center">
-          <div className="p-8 bg-gradient-to-r from-blue-500/20 to-indigo-600/20 rounded-lg border border-blue-400/40 hover:border-blue-400/60 transition-all hover:shadow-md hover:shadow-blue-500/20">
+          <div className="p-8 bg-gradient-to-r from-cyan-500/20 to-purple-600/20 rounded-lg border border-cyan-400/40 hover:border-cyan-400/60 transition-all hover:shadow-md hover:shadow-cyan-500/20">
             <div className="flex items-center justify-center gap-2 mb-4">
-              <Heart className="w-5 h-5 text-blue-400" />
+              <Heart className="w-5 h-5 text-cyan-400" />
               <p className="text-lg font-semibold">Open for Opportunities</p>
-              <Heart className="w-5 h-5 text-blue-400" />
+              <Heart className="w-5 h-5 text-cyan-400" />
             </div>
             <p className="text-muted-foreground">
               Available for freelance work, internships, and full-time positions. Let's build something amazing together!

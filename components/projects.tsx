@@ -50,11 +50,11 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-indigo-600/5 to-background">
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.17 0.028 290) 0%, oklch(0.16 0.027 220) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-indigo-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Featured Projects
         </h2>
@@ -69,7 +69,7 @@ export default function Projects() {
           {projects.map((project, index) => (
             <div
               key={index}
-              className={`group relative bg-background rounded-lg overflow-hidden border border-blue-400/40 hover:border-blue-400/60 hover:shadow-md hover:shadow-blue-500/20 transition-all duration-300 cursor-pointer story-scaleReveal hover:scale-105`}
+              className={`group relative bg-background rounded-lg overflow-hidden border border-cyan-400/40 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 cursor-pointer story-scaleReveal hover:scale-105`}
             >
               {/* Image Container */}
               <div className="relative aspect-video bg-muted-foreground/10 overflow-hidden border-b border-border/60">
@@ -83,7 +83,7 @@ export default function Projects() {
 
               {/* Content */}
               <div className="relative z-10 p-6">
-                <h3 className="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">{project.title}</h3>
+                <h3 className="text-xl font-semibold mb-2 group-hover:text-cyan-400 transition-colors">{project.title}</h3>
                 <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{project.description}</p>
 
                 {/* Tech Stack Tags */}
@@ -91,7 +91,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span 
                       key={tech} 
-                      className="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs font-medium rounded-full border border-blue-400/40 group-hover:border-blue-400/60 group-hover:bg-blue-500/30 transition-all"
+                      className="px-3 py-1 bg-cyan-500/20 text-cyan-300 text-xs font-medium rounded-full border border-cyan-400/40 group-hover:border-cyan-400/60 group-hover:bg-cyan-500/30 transition-all"
                     >
                       {tech}
                     </span>

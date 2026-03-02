@@ -29,7 +29,7 @@ export default function Header({
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-gradient-to-r from-background/95 via-background/92 to-background/95 backdrop-blur border-b border-blue-500/20 transition-all hover:border-blue-500/40 shadow-sm">
+    <header className="sticky top-0 z-50 backdrop-blur border-b border-cyan-500/20 transition-all hover:border-cyan-500/40 shadow-sm" style={{background: "linear-gradient(135deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 25%, oklch(0.15 0.026 190) 50%, oklch(0.16 0.028 260) 75%, oklch(0.14 0.025 250) 100%)"}}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Bar */}
@@ -37,10 +37,10 @@ export default function Header({
           
           {/* Logo */}
           <div onClick={() => handleNavClick("hero")} className="flex items-center gap-2 group cursor-pointer">
-            <div className="p-2 bg-gradient-to-br from-blue-500/20 to-indigo-600/20 rounded-lg group-hover:from-blue-500/30 group-hover:to-indigo-600/30 transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-blue-500/20 border border-blue-500/30">
-              <Rocket className="w-5 h-5 text-blue-500 group-hover:text-indigo-500 group-hover:rotate-45 transition-all" />
+            <div className="p-2 bg-gradient-to-br from-cyan-500/20 to-purple-600/20 rounded-lg group-hover:from-cyan-500/30 group-hover:to-purple-600/30 transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/20 border border-cyan-500/30">
+              <Rocket className="w-5 h-5 text-cyan-500 group-hover:text-purple-400 group-hover:rotate-45 transition-all" />
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent group-hover:from-indigo-500 group-hover:to-blue-400 transition-all">
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent group-hover:from-purple-400 group-hover:to-cyan-500 transition-all">
               Portfolio
             </h1>
           </div>
@@ -51,24 +51,24 @@ export default function Header({
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className="relative px-3 py-2 text-sm font-medium text-muted-foreground hover:text-blue-400 transition-colors group"
+                className="relative px-3 py-2 text-sm font-medium text-muted-foreground hover:text-cyan-400 transition-colors group"
               >
                 {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-400 to-indigo-500 group-hover:w-full transition-all duration-300" />
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
               </button>
             ))}
           </nav>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 rounded-lg hover:bg-blue-500/10 transition group"
+            className="md:hidden p-2 rounded-lg hover:bg-cyan-500/10 transition group"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? (
-              <X size={24} className="group-hover:text-blue-400 transition-colors" />
+              <X size={24} className="group-hover:text-cyan-400 transition-colors" />
             ) : (
-              <Menu size={24} className="group-hover:text-blue-400 transition-colors" />
+              <Menu size={24} className="group-hover:text-cyan-400 transition-colors" />
             )}
           </button>
 
@@ -81,7 +81,7 @@ export default function Header({
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className="block w-full text-left px-4 py-2 text-sm font-medium text-muted-foreground hover:text-blue-400 hover:bg-blue-500/10 rounded transition-all group border-l-2 border-transparent hover:border-blue-400"
+                className="block w-full text-left px-4 py-2 text-sm font-medium text-muted-foreground hover:text-cyan-400 hover:bg-cyan-500/10 rounded transition-all group border-l-2 border-transparent hover:border-cyan-400"
               >
                 {item.label}
               </button>

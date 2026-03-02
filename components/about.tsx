@@ -9,11 +9,11 @@ export default function About() {
   const { ref: skillsRef, isVisible: skillsVisible } = useScrollAnimation({ threshold: 0.2 })
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-blue-600/5">
+    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.16 0.028 180) 0%, oklch(0.15 0.026 190) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-blue-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           About Me
         </h2>
@@ -38,14 +38,14 @@ export default function About() {
             </p>
           </div>
 
-          <div ref={skillsRef} className={`group relative p-8 rounded-lg border-2 bg-gradient-to-br from-blue-500/20 to-indigo-600/20 border-blue-400/50 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 story-scaleReveal ${skillsVisible ? "animate-visible" : ""}`}>
+          <div ref={skillsRef} className={`group relative p-8 rounded-lg border-2 bg-gradient-to-br from-cyan-500/20 to-purple-600/20 border-cyan-400/50 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-500/20 transition-all duration-300 story-scaleReveal ${skillsVisible ? "animate-visible" : ""}`}>
             <div className="absolute top-0 right-0 opacity-10 group-hover:opacity-20 transition-opacity">
               <Sparkles className="w-12 h-12" />
             </div>
             
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-6">
-                <Sparkles className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
+                <Sparkles className="w-5 h-5 text-cyan-400 group-hover:scale-110 transition-transform" />
                 <h3 className="text-2xl font-semibold">Core Strengths</h3>
               </div>
               <div className="space-y-3">

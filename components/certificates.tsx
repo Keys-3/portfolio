@@ -126,11 +126,11 @@ export default function Certificates() {
   ]
 
   return (
-    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-violet-600/5 to-background">
+    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.18 0.029 260) 0%, oklch(0.17 0.028 290) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
-          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-violet-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
+          className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-purple-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
         >
           Certificates & Achievements
         </h2>
@@ -142,7 +142,7 @@ export default function Certificates() {
           {certificates.map((cert, index) => (
             <div
               key={index}
-              className="group relative bg-background rounded-lg overflow-hidden border border-violet-400/40 hover:border-violet-400/60 hover:shadow-md hover:shadow-violet-500/20 transition-all duration-300 cursor-pointer story-emerge hover:scale-105"
+              className="group relative bg-background rounded-lg overflow-hidden border border-purple-400/40 hover:border-purple-400/60 hover:shadow-md hover:shadow-purple-500/20 transition-all duration-300 cursor-pointer story-emerge hover:scale-105"
             >
               {/* Image Container */}
               <div
