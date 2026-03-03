@@ -24,8 +24,14 @@ export default function Achievements() {
   ]
 
   return (
-    <section id="achievements" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.16 0.027 240) 0%, oklch(0.18 0.029 260) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.24 0.09 270) 0%, oklch(0.26 0.11 290) 100%)", zIndex: 10}}>
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
+        <img src="/mongodb.svg" alt="MongoDB" className="absolute top-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'wiggle 6.5s ease-in-out infinite', zIndex: 0}} title="MongoDB" />
+        <img src="/graphql.svg" alt="GraphQL" className="absolute bottom-8 left-8 w-24 h-24 object-contain opacity-45 blur-none hover:opacity-60 transition-opacity rounded-lg shadow-lg" style={{animation: 'bounce 5.5s ease-in-out infinite', zIndex: 0}} title="GraphQL" />
+      </div>
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
           className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-purple-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}

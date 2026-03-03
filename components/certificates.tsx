@@ -126,8 +126,14 @@ export default function Certificates() {
   ]
 
   return (
-    <section id="certificates" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.18 0.029 260) 0%, oklch(0.17 0.028 290) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="certificates" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.26 0.11 290) 0%, oklch(0.23 0.10 275) 100%)", zIndex: 10}}>
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
+        <img src="/aws.svg" alt="AWS" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'orbit 7s ease-in-out infinite', zIndex: 0}} title="AWS" />
+        <img src="/react.svg" alt="React" className="absolute bottom-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'tilt 6s ease-in-out infinite', zIndex: 0}} title="React" />
+      </div>
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
           className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-purple-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}

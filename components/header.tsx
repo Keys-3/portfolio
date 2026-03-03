@@ -29,7 +29,7 @@ export default function Header({
   }
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur border-b border-cyan-500/20 transition-all hover:border-cyan-500/40 shadow-sm" style={{background: "linear-gradient(135deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 25%, oklch(0.15 0.026 190) 50%, oklch(0.16 0.028 260) 75%, oklch(0.14 0.025 250) 100%)"}}>
+    <header className="sticky top-0 z-50 backdrop-blur border-b border-cyan-500/20 transition-all hover:border-cyan-500/40 shadow-sm" style={{background: "linear-gradient(135deg, oklch(0.20 0.10 270) 0%, oklch(0.22 0.11 260) 25%, oklch(0.21 0.10 280) 50%, oklch(0.23 0.12 285) 75%, oklch(0.20 0.10 270) 100%)"}}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Bar */}

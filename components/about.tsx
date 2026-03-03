@@ -9,8 +9,14 @@ export default function About() {
   const { ref: skillsRef, isVisible: skillsVisible } = useScrollAnimation({ threshold: 0.2 })
 
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.16 0.028 180) 0%, oklch(0.15 0.026 190) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="about" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.22 0.12 260) 0%, oklch(0.23 0.11 275) 100%)", zIndex: 10}}>
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
+        <img src="/python.svg" alt="Python" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Python" />
+        <img src="/typescript.svg" alt="TypeScript" className="absolute bottom-8 right-8 w-24 h-24 object-contain opacity-45 blur-none hover:opacity-60 transition-opacity rounded-lg shadow-lg" style={{animation: 'wobble 5.5s ease-in-out infinite', zIndex: 0}} title="TypeScript" />
+      </div>
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
           className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}

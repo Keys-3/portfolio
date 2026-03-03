@@ -54,8 +54,14 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.17 0.028 220) 0%, oklch(0.16 0.027 240) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="skills" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.25 0.10 285) 0%, oklch(0.24 0.09 270) 100%)", zIndex: 10}}>
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
+        <img src="/javascript.svg" alt="Frontend" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'tilt 6.5s ease-in-out infinite', zIndex: 0}} title="Frontend" />
+        <img src="/nodejs.svg" alt="Backend" className="absolute bottom-8 right-8 w-32 h-32 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Backend" />
+      </div>
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
           className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}

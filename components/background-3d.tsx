@@ -10,19 +10,15 @@ export function Background3D() {
       setParallaxOffset(window.scrollY * 0.5)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Web dev icons as floating elements
-  const icons = [
-    { id: 1, symbol: "{ }", label: "JavaScript" },
-    { id: 2, symbol: "</>", label: "HTML" },
-    { id: 3, symbol: "≋", label: "CSS" },
-    { id: 4, symbol: "⚛", label: "React" },
-    { id: 5, symbol: "⬢", label: "Node.js" },
-    { id: 6, symbol: "⎇", label: "Git" },
-  ]
+  // Main floating images (bright projects/tech)
+  const floatingImages = []
+
+  // Additional decorative web dev icons (smaller, subtle)
+  const decorativeIcons = []
 
   return (
     <div className="background-3d-container">
@@ -42,17 +38,38 @@ export function Background3D() {
       <div className="floating-shape shape-3"></div>
       <div className="floating-shape shape-4"></div>
 
-      {/* Floating Web Dev Icons */}
-      {icons.map((icon, index) => (
+      {/* Main Floating Images */}
+      {floatingImages.map((img) => (
         <div
-          key={icon.id}
-          className={`floating-icon icon-${index + 1}`}
-          title={icon.label}
+          key={img.id}
+          className={`floating-icon-wrapper ${img.position}`}
           style={{
-            transform: `translateY(${parallaxOffset * (0.05 * (index % 3))}px)`,
+            transform: `translateY(${parallaxOffset * (0.03 * (img.id % 3))}px)`,
           }}
         >
-          {icon.symbol}
+          <img
+            src={img.src}
+            alt={img.alt}
+            className="floating-icon-img"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ))}
+
+      {/* Decorative Web Dev Icons */}
+      {decorativeIcons.map((deco) => (
+        <div
+          key={`deco-${deco.id}`}
+          className="decorative-icon"
+          style={{
+            ...deco.pos,
+            animationDelay: `${deco.delay}s`,
+            transform: `translateY(${parallaxOffset * 0.02}px)`,
+          }}
+          title={deco.label}
+        >
+          {deco.icon}
         </div>
       ))}
 

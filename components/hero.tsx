@@ -18,13 +18,18 @@ export default function Hero({ scrollToSection }: HeroProps) {
     <section id="hero"
       ref={parallaxRef}
       className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden"
-      style={{...parallaxStyle, background: "linear-gradient(180deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 100%)"}}
+      style={{...parallaxStyle, background: "linear-gradient(180deg, oklch(0.20 0.10 270) 0%, oklch(0.22 0.12 260) 100%)", zIndex: 10}}
     >
       {/* Decorative Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/15 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob" />
         <div className="absolute top-40 right-10 w-72 h-72 bg-indigo-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000" />
         <div className="absolute -bottom-8 left-20 w-72 h-72 bg-blue-400/12 rounded-full mix-blend-multiply filter blur-3xl opacity-55 animate-blob animation-delay-4000" />
+        
+        {/* Decorative SVG Icons */}
+        <img src="/react.svg" alt="React" className="absolute top-8 right-8 w-28 h-28 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'orbit 8s ease-in-out infinite', zIndex: 0}} title="React" />
+        <img src="/nodejs.svg" alt="Node.js" className="absolute bottom-8 left-8 w-24 h-24 object-contain opacity-45 blur-none hover:opacity-60 transition-opacity rounded-lg shadow-lg" style={{animation: 'bounce 5s ease-in-out infinite', zIndex: 0}} title="Node.js" />
+        <img src="/javascript.svg" alt="JavaScript" className="absolute bottom-16 right-8 w-20 h-20 object-contain opacity-40 blur-none hover:opacity-55 transition-opacity rounded-lg shadow-lg" style={{animation: 'wiggle 4.5s ease-in-out infinite', zIndex: 0}} title="JavaScript" />
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">

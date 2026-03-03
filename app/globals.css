@@ -2,48 +2,48 @@
 @import "tw-animate-css";
 
 @theme {
-  --color-background: oklch(0.08 0.01 250);
+  --color-background: oklch(0.22 0.09 270);
   --color-foreground: oklch(0.95 0.01 240);
-  --color-card: oklch(0.12 0.01 250);
+  --color-card: oklch(0.28 0.10 280);
   --color-card-foreground: oklch(0.95 0.01 240);
-  --color-popover: oklch(0.12 0.01 250);
+  --color-popover: oklch(0.28 0.10 280);
   --color-popover-foreground: oklch(0.95 0.01 240);
   --color-primary: oklch(0.65 0.25 190);
-  --color-primary-foreground: oklch(0.08 0.01 250);
-  --color-secondary: oklch(0.2 0.01 250);
+  --color-primary-foreground: oklch(0.22 0.09 270);
+  --color-secondary: oklch(0.30 0.10 285);
   --color-secondary-foreground: oklch(0.95 0.01 240);
-  --color-muted: oklch(0.18 0.01 250);
+  --color-muted: oklch(0.26 0.09 275);
   --color-muted-foreground: oklch(0.65 0.05 240);
   --color-accent: oklch(0.72 0.25 310);
-  --color-accent-foreground: oklch(0.08 0.01 250);
+  --color-accent-foreground: oklch(0.22 0.09 270);
   --color-destructive: oklch(0.577 0.245 27.325);
   --color-destructive-foreground: oklch(0.95 0.01 240);
-  --color-border: oklch(0.2 0.01 250);
-  --color-input: oklch(0.18 0.01 250);
+  --color-border: oklch(0.32 0.08 275);
+  --color-input: oklch(0.26 0.09 275);
   --color-ring: oklch(0.65 0.25 190);
   --border-radius: 0.625rem;
 }
 
 @media (prefers-color-scheme: dark) {
   @theme {
-    --color-background: oklch(0.12 0.01 250);
+    --color-background: oklch(0.20 0.09 270);
     --color-foreground: oklch(0.95 0.01 240);
-    --color-card: oklch(0.18 0.01 250);
+    --color-card: oklch(0.26 0.10 280);
     --color-card-foreground: oklch(0.95 0.01 240);
-    --color-popover: oklch(0.18 0.01 250);
+    --color-popover: oklch(0.26 0.10 280);
     --color-popover-foreground: oklch(0.95 0.01 240);
     --color-primary: oklch(0.65 0.22 190);
-    --color-primary-foreground: oklch(0.12 0.01 250);
-    --color-secondary: oklch(0.25 0.01 250);
+    --color-primary-foreground: oklch(0.20 0.09 270);
+    --color-secondary: oklch(0.28 0.10 285);
     --color-secondary-foreground: oklch(0.95 0.01 240);
-    --color-muted: oklch(0.25 0.01 250);
+    --color-muted: oklch(0.24 0.09 275);
     --color-muted-foreground: oklch(0.65 0.05 240);
     --color-accent: oklch(0.72 0.22 310);
-    --color-accent-foreground: oklch(0.12 0.01 250);
+    --color-accent-foreground: oklch(0.20 0.09 270);
     --color-destructive: oklch(0.396 0.141 25.723);
     --color-destructive-foreground: oklch(0.95 0.01 240);
-    --color-border: oklch(0.25 0.01 250);
-    --color-input: oklch(0.25 0.01 250);
+    --color-border: oklch(0.30 0.08 275);
+    --color-input: oklch(0.24 0.09 275);
     --color-ring: oklch(0.65 0.22 190);
   }
 }
@@ -55,7 +55,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    background: linear-gradient(135deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 25%, oklch(0.15 0.026 190) 50%, oklch(0.16 0.028 260) 75%, oklch(0.14 0.025 250) 100%);
+    background: linear-gradient(135deg, oklch(0.24 0.10 270) 0%, oklch(0.26 0.12 260) 25%, oklch(0.25 0.11 280) 50%, oklch(0.26 0.10 290) 75%, oklch(0.24 0.10 270) 100%);
     background-attachment: fixed;
     position: relative;
     overflow-x: hidden;
@@ -70,9 +70,11 @@
     width: 100%;
     height: 100%;
     background-image: 
-      radial-gradient(circle at 20% 50%, rgba(34, 211, 238, 0.12) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
-      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 60%);
+      radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.20) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, rgba(147, 112, 255, 0.15) 0%, transparent 60%),
+      radial-gradient(circle at 10% 10%, rgba(124, 58, 255, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
   }
@@ -80,6 +82,9 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: scroll;
 }
 
 @keyframes fadeInUp {
@@ -488,6 +493,15 @@ html {
   }
 }
 
+@keyframes iconGlow {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.7), inset 0 0 20px rgba(56, 189, 248, 0.3), 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(56, 189, 248, 1), inset 0 0 30px rgba(56, 189, 248, 0.5), 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+}
+
 @keyframes sway3D {
   0%, 100% {
     transform: translateX(0) translateY(0) rotateZ(0deg);
@@ -506,6 +520,147 @@ html {
   }
 }
 
+@keyframes floatSvg {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(0deg);
+    opacity: 0.45;
+  }
+  25% {
+    transform: translateY(-12px) rotateZ(2deg);
+  }
+  50% {
+    transform: translateY(-24px) rotateZ(0deg);
+    opacity: 0.6;
+  }
+  75% {
+    transform: translateY(-12px) rotateZ(-2deg);
+  }
+}
+
+@keyframes spinSvg {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseSvg {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes sway {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  25% {
+    transform: translateX(4px) translateY(-4px);
+  }
+  50% {
+    transform: translateX(0px) translateY(0px);
+  }
+  75% {
+    transform: translateX(-4px) translateY(4px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes wobble {
+  0%, 100% {
+    transform: rotateZ(0deg) translateX(0px);
+  }
+  25% {
+    transform: rotateZ(3deg) translateX(5px);
+  }
+  50% {
+    transform: rotateZ(0deg) translateX(0px);
+  }
+  75% {
+    transform: rotateZ(-3deg) translateX(-5px);
+  }
+}
+
+@keyframes rotatePulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.45;
+  }
+  25% {
+    transform: rotate(10deg) scale(1.05);
+  }
+  50% {
+    transform: rotate(0deg) scale(1.1);
+    opacity: 0.6;
+  }
+  75% {
+    transform: rotate(-10deg) scale(1.05);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(15px) translateY(-15px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(0px) translateY(-20px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(-15px) translateY(-15px) rotate(270deg);
+  }
+  100% {
+    transform: translateX(0px) translateY(0px) rotate(360deg);
+  }
+}
+
+@keyframes tilt {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: perspective(1000px) rotateX(5deg) rotateY(10deg);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  }
+  75% {
+    transform: perspective(1000px) rotateX(-5deg) rotateY(-10deg);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: translateX(0px) skewX(0deg);
+  }
+  25% {
+    transform: translateX(8px) skewX(2deg);
+  }
+  50% {
+    transform: translateX(0px) skewX(0deg);
+  }
+  75% {
+    transform: translateX(-8px) skewX(-2deg);
+  }
+}
+
 .background-3d-container {
   position: fixed;
   top: 0;
@@ -515,6 +670,7 @@ html {
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .background-layer {
@@ -550,103 +706,133 @@ html {
 .floating-shape {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(60px);
   animation: float3D 12s ease-in-out infinite;
-  opacity: 0.25;
+  opacity: 0.45;
   will-change: transform;
 }
 
 .floating-shape.shape-1 {
-  width: 280px;
-  height: 280px;
+  width: 320px;
+  height: 320px;
   top: 10%;
   left: 5%;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(34, 211, 238, 0.15));
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.5), rgba(34, 211, 238, 0.3));
   animation-delay: 0s;
   z-index: 2;
 }
 
 .floating-shape.shape-2 {
-  width: 240px;
-  height: 240px;
+  width: 280px;
+  height: 280px;
   top: 40%;
   right: 10%;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(168, 85, 247, 0.08));
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(168, 85, 247, 0.25));
   animation-delay: -3s;
   z-index: 2;
 }
 
 .floating-shape.shape-3 {
-  width: 320px;
-  height: 320px;
+  width: 350px;
+  height: 350px;
   bottom: 10%;
   left: 50%;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(139, 92, 246, 0.15));
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(139, 92, 246, 0.3));
   animation-delay: -6s;
   z-index: 2;
   transform: translateX(-50%);
 }
 
 .floating-shape.shape-4 {
-  width: 260px;
-  height: 260px;
+  width: 300px;
+  height: 300px;
   top: 50%;
   left: 40%;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.12));
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.4), rgba(56, 189, 248, 0.28));
   animation-delay: -9s;
   z-index: 2;
 }
 
 /* Floating background images with depth */
-.floating-icon {
+.floating-icon-wrapper {
   position: absolute;
-  opacity: 0.12;
   pointer-events: none;
   will-change: transform;
-  font-size: 60px;
   animation: float3D 8s ease-in-out infinite;
 }
 
-.floating-icon.icon-1 {
-  top: 10%;
-  left: 8%;
+.floating-icon-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  opacity: 1;
+  border-radius: 12px;
+  border: 2px solid rgba(56, 189, 248, 0.6);
+  filter: brightness(1.6) contrast(1.4) saturate(1.5) drop-shadow(0 0 20px rgba(56, 189, 248, 0.8));
+  animation: iconGlow 4s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.7), inset 0 0 20px rgba(56, 189, 248, 0.3), 0 8px 30px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(139, 92, 246, 0.15));
+  padding: 10px;
+}
+
+.floating-icon-wrapper.icon-1 {
+  top: 8%;
+  left: 5%;
   animation-delay: 0s;
-  color: rgba(56, 189, 248, 0.4);
 }
 
-.floating-icon.icon-2 {
-  top: 35%;
-  right: 12%;
+.floating-icon-wrapper.icon-2 {
+  top: 30%;
+  right: 10%;
   animation-delay: -2s;
-  color: rgba(139, 92, 246, 0.35);
 }
 
-.floating-icon.icon-3 {
-  bottom: 20%;
-  left: 10%;
+.floating-icon-wrapper.icon-3 {
+  bottom: 18%;
+  left: 8%;
   animation-delay: -4s;
-  color: rgba(34, 211, 238, 0.3);
 }
 
-.floating-icon.icon-4 {
-  top: 55%;
-  right: 8%;
+.floating-icon-wrapper.icon-4 {
+  top: 50%;
+  right: 6%;
   animation-delay: -6s;
-  color: rgba(168, 85, 247, 0.32);
 }
 
-.floating-icon.icon-5 {
-  bottom: 15%;
-  right: 20%;
+.floating-icon-wrapper.icon-5 {
+  bottom: 12%;
+  right: 15%;
   animation-delay: -3s;
-  color: rgba(56, 189, 248, 0.28);
 }
 
-.floating-icon.icon-6 {
-  top: 25%;
-  left: 12%;
+.floating-icon-wrapper.icon-6 {
+  top: 22%;
+  left: 10%;
   animation-delay: -5s;
-  color: rgba(139, 92, 246, 0.3);
+}
+
+/* Decorative Web Dev Icons */
+.decorative-icon {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  font-size: 48px;
+  opacity: 0.35;
+  animation: float3D 10s ease-in-out infinite, decorativeGlow 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+  z-index: 5;
+}
+
+@keyframes decorativeGlow {
+  0%, 100% {
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(139, 92, 246, 0.3);
+    opacity: 0.35;
+  }
+  50% {
+    text-shadow: 0 0 25px rgba(56, 189, 248, 0.8), 0 0 50px rgba(139, 92, 246, 0.5);
+    opacity: 0.5;
+  }
 }
 
 /* Parallax scroll effect */
@@ -675,53 +861,61 @@ html {
 .gradient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(100px);
-  mix-blend-mode: multiply;
+  filter: blur(80px);
+  mix-blend-mode: screen;
   animation: float3D 18s ease-in-out infinite;
   will-change: transform;
+  opacity: 0.7;
 }
 
 .gradient-orb.orb-1 {
-  width: 450px;
-  height: 450px;
+  width: 500px;
+  height: 500px;
   top: -150px;
   left: -150px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.6), transparent 70%);
   z-index: 1;
   animation-delay: 0s;
 }
 
 .gradient-orb.orb-2 {
-  width: 500px;
-  height: 500px;
+  width: 550px;
+  height: 550px;
   top: 45%;
-  right: -200px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);
+  right: -250px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 70%);
   z-index: 1;
   animation-delay: -6s;
 }
 
 .gradient-orb.orb-3 {
-  width: 380px;
-  height: 380px;
+  width: 450px;
+  height: 450px;
   bottom: -100px;
   left: 50%;
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.55), transparent 70%);
   z-index: 1;
   animation-delay: -12s;
   transform: translateX(-50%);
 }
 
-/* Content positioning for depth */
-main {
-  position: relative;
-  z-index: 10;
-}
-
-/* Section depth effects */
+/* Anti-jitter styles for sections */
 section {
   position: relative;
   z-index: 10;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  contain: layout style paint;
+}
+
+main {
+  position: relative;
+  z-index: 10;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  contain: layout style paint;
 }
 
 /* 3D perspective transforms for sections on scroll */
@@ -777,7 +971,6 @@ section {
   transform-style: preserve-3d;
 }
 
-/* Responsive background adjustments */
 @media (max-width: 768px) {
   .floating-shape {
     filter: blur(50px);
@@ -786,15 +979,31 @@ section {
 
   .gradient-orb {
     filter: blur(80px);
-    opacity: 0.15;
+    opacity: 0.12;
   }
 
-  .floating-icon {
-    opacity: 0.08;
-    font-size: 48px;
+  .floating-icon-img {
+    opacity: 0.9;
+    width: 100px;
+    height: 100px;
+    filter: brightness(1.55) contrast(1.4) saturate(1.5) drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
   }
 
   .background-layer {
     animation-duration: 30s;
+  }
+
+  body {
+    overflow-y: scroll;
+    overflow-x: hidden;
+  }
+
+  section, main {
+    contain: layout style paint;
+  }
+
+  .decorative-icon {
+    font-size: 36px;
+    opacity: 0.25;
   }
 }

@@ -48,8 +48,14 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.16 0.027 220) 0%, oklch(0.14 0.025 250) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="contact" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.23 0.11 275) 0%, oklch(0.20 0.10 270) 100%)", zIndex: 10}}>
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
+        <img src="/docker.svg" alt="Web Development" className="absolute top-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'wobble 6.5s ease-in-out infinite', zIndex: 0}} title="Web Development" />
+        <img src="/typescript.svg" alt="Full Stack" className="absolute bottom-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Full Stack" />
+      </div>
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16">
           <h2
             ref={titleRef}

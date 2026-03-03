@@ -50,7 +50,7 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.17 0.028 290) 0%, oklch(0.16 0.027 220) 100%)"}}>
+    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.25 0.10 285) 0%, oklch(0.24 0.09 270) 100%)"}}>
       <div className="max-w-6xl mx-auto">
         <h2
           ref={titleRef}
