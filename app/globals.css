@@ -58,6 +58,8 @@
     background: linear-gradient(135deg, oklch(0.14 0.025 250) 0%, oklch(0.16 0.028 180) 25%, oklch(0.15 0.026 190) 50%, oklch(0.16 0.028 260) 75%, oklch(0.14 0.025 250) 100%);
     background-attachment: fixed;
     position: relative;
+    overflow-x: hidden;
+    perspective: 1200px;
   }
   
   body::before {
@@ -474,4 +476,325 @@ html {
 
 .animation-delay-4000 {
   animation-delay: 4s;
+}
+
+/* 3D Background Effects */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateZ(5deg);
+  }
+}
+
+@keyframes sway3D {
+  0%, 100% {
+    transform: translateX(0) translateY(0) rotateZ(0deg);
+  }
+  50% {
+    transform: translateX(20px) translateY(-20px) rotateZ(3deg);
+  }
+}
+
+@keyframes moveParallax {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(var(--parallax-distance, 50px));
+  }
+}
+
+.background-3d-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.background-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.background-layer.layer-1 {
+  background: radial-gradient(ellipse at 30% 20%, rgba(56, 189, 248, 0.12) 0%, transparent 50%);
+  animation: moveParallax 25s linear infinite;
+  --parallax-distance: 60px;
+  z-index: 2;
+}
+
+.background-layer.layer-2 {
+  background: radial-gradient(ellipse at 70% 60%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+  animation: moveParallax 30s linear infinite;
+  --parallax-distance: 40px;
+  animation-delay: -5s;
+  z-index: 2;
+}
+
+.background-layer.layer-3 {
+  background: radial-gradient(ellipse at 50% 80%, rgba(34, 211, 238, 0.06) 0%, transparent 50%);
+  animation: moveParallax 35s linear infinite;
+  --parallax-distance: 30px;
+  animation-delay: -10s;
+  z-index: 1;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  animation: float3D 12s ease-in-out infinite;
+  opacity: 0.25;
+  will-change: transform;
+}
+
+.floating-shape.shape-1 {
+  width: 280px;
+  height: 280px;
+  top: 10%;
+  left: 5%;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(34, 211, 238, 0.15));
+  animation-delay: 0s;
+  z-index: 2;
+}
+
+.floating-shape.shape-2 {
+  width: 240px;
+  height: 240px;
+  top: 40%;
+  right: 10%;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(168, 85, 247, 0.08));
+  animation-delay: -3s;
+  z-index: 2;
+}
+
+.floating-shape.shape-3 {
+  width: 320px;
+  height: 320px;
+  bottom: 10%;
+  left: 50%;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(139, 92, 246, 0.15));
+  animation-delay: -6s;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.floating-shape.shape-4 {
+  width: 260px;
+  height: 260px;
+  top: 50%;
+  left: 40%;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.12));
+  animation-delay: -9s;
+  z-index: 2;
+}
+
+/* Floating background images with depth */
+.floating-icon {
+  position: absolute;
+  opacity: 0.12;
+  pointer-events: none;
+  will-change: transform;
+  font-size: 60px;
+  animation: float3D 8s ease-in-out infinite;
+}
+
+.floating-icon.icon-1 {
+  top: 10%;
+  left: 8%;
+  animation-delay: 0s;
+  color: rgba(56, 189, 248, 0.4);
+}
+
+.floating-icon.icon-2 {
+  top: 35%;
+  right: 12%;
+  animation-delay: -2s;
+  color: rgba(139, 92, 246, 0.35);
+}
+
+.floating-icon.icon-3 {
+  bottom: 20%;
+  left: 10%;
+  animation-delay: -4s;
+  color: rgba(34, 211, 238, 0.3);
+}
+
+.floating-icon.icon-4 {
+  top: 55%;
+  right: 8%;
+  animation-delay: -6s;
+  color: rgba(168, 85, 247, 0.32);
+}
+
+.floating-icon.icon-5 {
+  bottom: 15%;
+  right: 20%;
+  animation-delay: -3s;
+  color: rgba(56, 189, 248, 0.28);
+}
+
+.floating-icon.icon-6 {
+  top: 25%;
+  left: 12%;
+  animation-delay: -5s;
+  color: rgba(139, 92, 246, 0.3);
+}
+
+/* Parallax scroll effect */
+.parallax-bg {
+  position: relative;
+  z-index: 1;
+}
+
+.parallax-scroll {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3D depth perspective for elements */
+.depth-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.depth-card:hover {
+  transform: translateZ(50px) rotateX(5deg) rotateY(5deg);
+}
+
+/* Animated gradient orbs for background interest */
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: multiply;
+  animation: float3D 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gradient-orb.orb-1 {
+  width: 450px;
+  height: 450px;
+  top: -150px;
+  left: -150px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+  z-index: 1;
+  animation-delay: 0s;
+}
+
+.gradient-orb.orb-2 {
+  width: 500px;
+  height: 500px;
+  top: 45%;
+  right: -200px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 70%);
+  z-index: 1;
+  animation-delay: -6s;
+}
+
+.gradient-orb.orb-3 {
+  width: 380px;
+  height: 380px;
+  bottom: -100px;
+  left: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 70%);
+  z-index: 1;
+  animation-delay: -12s;
+  transform: translateX(-50%);
+}
+
+/* Content positioning for depth */
+main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Section depth effects */
+section {
+  position: relative;
+  z-index: 10;
+}
+
+/* 3D perspective transforms for sections on scroll */
+@keyframes slideUpParallax {
+  0% {
+    transform: translateY(50px) translateZ(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) translateZ(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInWithDepth {
+  0% {
+    transform: translateX(-50px) translateZ(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) translateZ(0);
+    opacity: 1;
+  }
+}
+
+/* Depth shadow effect */
+.depth-shadow {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+              0 10px 20px rgba(0, 0, 0, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Cards with 3D depth */
+[role="region"] {
+  position: relative;
+  z-index: 10;
+}
+
+/* Floating animation for cards */
+@keyframes floatDepth {
+  0%, 100% {
+    transform: translateY(0) translateZ(0);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(20px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.card-3d {
+  animation: floatDepth 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Responsive background adjustments */
+@media (max-width: 768px) {
+  .floating-shape {
+    filter: blur(50px);
+    opacity: 0.15;
+  }
+
+  .gradient-orb {
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+
+  .floating-icon {
+    opacity: 0.08;
+    font-size: 48px;
+  }
+
+  .background-layer {
+    animation-duration: 30s;
+  }
 }
