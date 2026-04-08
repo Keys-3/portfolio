@@ -56,7 +56,7 @@ export default function Hero({ scrollToSection }: HeroProps) {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
             <a
-              href="/resume.pdf"
+              href="https://drive.google.com/file/d/1yX32Rj5Ut4onUazIUL2RoGB_capasNc9/view?usp=drive_link"
               className="px-8 py-4 border-2 border-cyan-400/50 text-foreground rounded-lg font-semibold hover:border-cyan-400 hover:bg-cyan-500/15 transition-all hover:scale-105"
             >
               Download Resume
