@@ -16,10 +16,11 @@ export default function Header({
   const navItems = [
     { label: "About", id: "about" },
     { label: "Education", id: "education" },
+    { label: "Experience", id: "experience" },
     { label: "Skills", id: "skills" },
+    { label: "Projects", id: "projects" },
     { label: "Achievements", id: "achievements" },
     { label: "Certificates", id: "certificates" },
-    { label: "Projects", id: "projects" },
     { label: "Contact", id: "contact" },
   ]
 
@@ -29,7 +30,7 @@ export default function Header({
   }
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur border-b border-cyan-500/20 transition-all hover:border-cyan-500/40 shadow-sm" style={{background: "linear-gradient(135deg, oklch(0.20 0.10 270) 0%, oklch(0.22 0.11 260) 25%, oklch(0.21 0.10 280) 50%, oklch(0.23 0.12 285) 75%, oklch(0.20 0.10 270) 100%)"}}>
+    <header className="sticky top-0 z-50 backdrop-blur border-b border-cyan-500/20 transition-all hover:border-cyan-500/40 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Bar */}
@@ -37,8 +38,8 @@ export default function Header({
           
           {/* Logo */}
           <div onClick={() => handleNavClick("hero")} className="flex items-center gap-2 group cursor-pointer">
-            <div className="p-2 bg-gradient-to-br from-cyan-500/20 to-purple-600/20 rounded-lg group-hover:from-cyan-500/30 group-hover:to-purple-600/30 transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/20 border border-cyan-500/30">
-              <Rocket className="w-5 h-5 text-cyan-500 group-hover:text-purple-400 group-hover:rotate-45 transition-all" />
+            <div className="flex items-center justify-center w-9 h-9 bg-gradient-to-br from-cyan-500/20 to-purple-600/20 rounded-lg group-hover:from-cyan-500/30 group-hover:to-purple-600/30 transition-all group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-cyan-500/20 border border-cyan-500/30">
+              <span className="font-bold text-lg text-cyan-500 group-hover:text-purple-400 transition-all">PS</span>
             </div>
             <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent group-hover:from-purple-400 group-hover:to-cyan-500 transition-all">
               Portfolio

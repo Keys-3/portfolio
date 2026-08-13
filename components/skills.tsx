@@ -18,47 +18,58 @@ export default function Skills() {
   const skillCategories: SkillCategory[] = [
     {
       id: "programming",
-      title: "Programming Languages",
+      title: "Languages",
       icon: <Code2 className="w-6 h-6" />,
-      skills: ["C", "Python"],
-      color: "",
-    },
-    {
-      id: "core-cs",
-      title: "Core CS",
-      icon: <Brain className="w-6 h-6" />,
-      skills: ["DSA", "OS", "Problem Solving", "Debugging", "DBMS"],
+      skills: ["JavaScript (ES6+)", "Python", "C", "C++", "SQL", "HTML5", "CSS3"],
       color: "",
     },
     {
       id: "frontend",
       title: "Frontend",
       icon: <Zap className="w-6 h-6" />,
-      skills: ["React.js", "Next.js", "HTML5", "Tailwind CSS"],
+      skills: ["React.js", "Next.js", "Vite", "Tailwind CSS", "Responsive Web Design"],
+      color: "",
+    },
+    {
+      id: "backend",
+      title: "Backend & APIs",
+      icon: <Database className="w-6 h-6" />,
+      skills: ["Node.js", "Express.js", "REST API Design", "JWT Authentication", "Supabase", "Firebase"],
       color: "",
     },
     {
       id: "database",
-      title: "Database",
+      title: "Databases",
       icon: <Database className="w-6 h-6" />,
-      skills: ["MySQL"],
+      skills: ["MongoDB", "MySQL", "SQLite", "Firebase", "Database Design", "CRUD Operations"],
       color: "",
     },
     {
-      id: "tools",
-      title: "Tools & Version Control",
+      id: "cloud-devops",
+      title: "Cloud & DevOps",
       icon: <Hammer className="w-6 h-6" />,
-      skills: ["Git", "GitHub"],
+      skills: ["AWS", "Git", "GitHub", "CI/CD", "Version Control"],
+      color: "",
+    },
+    {
+      id: "core-cs",
+      title: "Core Concepts",
+      icon: <Brain className="w-6 h-6" />,
+      skills: ["Data Structures & Algorithms", "OOP", "System Design", "Cyber Security"],
       color: "",
     },
   ]
 
   return (
-    <section id="skills" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.25 0.10 285) 0%, oklch(0.24 0.09 270) 100%)", zIndex: 10}}>
+    <section id="skills" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/javascript.svg" alt="Frontend" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'tilt 6.5s ease-in-out infinite', zIndex: 0}} title="Frontend" />
-        <img src="/nodejs.svg" alt="Backend" className="absolute bottom-8 right-8 w-32 h-32 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Backend" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/javascript.svg" alt="Frontend" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Backend" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -138,3 +149,4 @@ export default function Skills() {
     </section>
   )
 }
+

@@ -1,58 +1,52 @@
 "use client"
 
-import { Mail, Phone, Linkedin, Github, Send, Heart } from "lucide-react"
+import { useState } from "react"
+import { Send, Heart, CheckCircle2, AlertCircle } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Contact() {
+  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
   const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
-  const contactInfo = {
-    email: "prithvis3804@gmail.com",
-    phone: "+91 9315786260",
-    phoneLink: "+919315786260",
-    linkedin: "https://linkedin.com/in/prithvi-singh-533a2129",
-    github: "https://github.com/Keys-3",
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setFormStatus("loading")
+    const form = e.currentTarget
+    const formData = new FormData(form)
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/prithvis3804@gmail.com", {
+        method: "POST",
+        body: formData,
+        headers: {
+            'Accept': 'application/json'
+        }
+      })
+      if (response.ok) {
+        setFormStatus("success")
+        form.reset()
+        setTimeout(() => setFormStatus("idle"), 5000)
+      } else {
+        setFormStatus("error")
+        setTimeout(() => setFormStatus("idle"), 5000)
+      }
+    } catch (error) {
+      setFormStatus("error")
+      setTimeout(() => setFormStatus("idle"), 5000)
+    }
   }
 
-  const contacts = [
-    {
-      icon: Mail,
-      title: "Email",
-      value: contactInfo.email,
-      link: `mailto:${contactInfo.email}`,
-      color: "from-red-500/20 to-pink-600/20 border-red-500/30 hover:text-red-600 dark:hover:text-red-400",
-    },
-    {
-      icon: Phone,
-      title: "Phone",
-      value: contactInfo.phone,
-      link: `tel:${contactInfo.phoneLink}`,
-      color: "from-green-500/20 to-emerald-600/20 border-green-500/30 hover:text-green-600 dark:hover:text-green-400",
-    },
-    {
-      icon: Linkedin,
-      title: "LinkedIn",
-      value: "linkedin.com/in/prithvi-singh",
-      link: contactInfo.linkedin,
-      external: true,
-      color: "from-blue-500/20 to-cyan-600/20 border-blue-500/30 hover:text-blue-600 dark:hover:text-blue-400",
-    },
-    {
-      icon: Github,
-      title: "GitHub",
-      value: "github.com/Keys-3",
-      link: contactInfo.github,
-      external: true,
-      color: "from-gray-600/20 to-slate-700/20 border-gray-600/30 dark:from-gray-400/20 dark:to-slate-500/20 dark:border-gray-400/30 hover:text-gray-600 dark:hover:text-gray-300",
-    },
-  ]
-
   return (
-    <section id="contact" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.23 0.11 275) 0%, oklch(0.20 0.10 270) 100%)", zIndex: 10}}>
+    <section id="contact" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/docker.svg" alt="Web Development" className="absolute top-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'wobble 6.5s ease-in-out infinite', zIndex: 0}} title="Web Development" />
-        <img src="/typescript.svg" alt="Full Stack" className="absolute bottom-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Full Stack" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/docker.svg" alt="Web Development" className="absolute top-[20%] right-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/typescript.svg" alt="Full Stack" className="absolute bottom-[20%] left-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -68,34 +62,70 @@ export default function Contact() {
           </p>
         </div>
 
-        <div ref={containerRef} className={`grid md:grid-cols-2 gap-8 max-w-3xl mx-auto ${containerVisible ? "animate-stagger" : ""}`}>
-          {contacts.map((contact) => {
-            const IconComponent = contact.icon
-            return (
-              <a
-                key={contact.title}
-                href={contact.link}
-                {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group relative p-8 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 rounded-lg border border-cyan-400/40 hover:from-cyan-500/20 hover:to-purple-600/20 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 cursor-pointer overflow-hidden story-emerge hover:scale-105`}
-              >
-                {/* Background Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                
-                {/* Content */}
-                <div className="relative z-10">
-                  <IconComponent className="w-8 h-8 text-cyan-400 mb-4 group-hover:scale-110 group-hover:rotate-12 transition-transform" />
-                  <h3 className="text-xl font-semibold mb-3 group-hover:text-cyan-400 transition-colors">{contact.title}</h3>
-                  <p className="text-muted-foreground group-hover:text-foreground transition-colors break-all">{contact.value}</p>
-                </div>
+        <form 
+          ref={containerRef} 
+          onSubmit={handleSubmit}
+          className={`max-w-2xl mx-auto p-8 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 rounded-lg border border-cyan-400/40 shadow-lg space-y-6 ${containerVisible ? "animate-stagger" : ""}`}
+        >
+          {/* Honeypot for spam protection */}
+          <input type="text" name="_honey" style={{ display: 'none' }} />
+          {/* Disable captcha */}
+          <input type="hidden" name="_captcha" value="false" />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 story-emerge">
+            <div className="space-y-2">
+              <label htmlFor="name" className="text-sm font-medium text-cyan-400">Name</label>
+              <input type="text" id="name" name="name" required className="w-full bg-background border border-cyan-400/30 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors text-foreground" placeholder="John Doe" />
+            </div>
+            <div className="space-y-2">
+              <label htmlFor="email" className="text-sm font-medium text-cyan-400">Email</label>
+              <input type="email" id="email" name="email" required className="w-full bg-background border border-cyan-400/30 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors text-foreground" placeholder="john@example.com" />
+            </div>
+          </div>
 
-                {/* Arrow Icon */}
-                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Send className="w-5 h-5 text-cyan-400 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                </div>
-              </a>
-            )
-          })}
-        </div>
+          <div className="space-y-2 story-emerge" style={{ animationDelay: "100ms" }}>
+            <label htmlFor="subject" className="text-sm font-medium text-cyan-400">Subject</label>
+            <input type="text" id="subject" name="_subject" required className="w-full bg-background border border-cyan-400/30 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors text-foreground" placeholder="Project Inquiry" />
+          </div>
+
+          <div className="space-y-2 story-emerge" style={{ animationDelay: "200ms" }}>
+            <label htmlFor="message" className="text-sm font-medium text-cyan-400">Message</label>
+            <textarea id="message" name="message" required rows={5} className="w-full bg-background border border-cyan-400/30 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors resize-none text-foreground" placeholder="Hello, I'd like to talk about..."></textarea>
+          </div>
+
+          <div className="story-emerge" style={{ animationDelay: "300ms" }}>
+            <button 
+              type="submit" 
+              disabled={formStatus === "loading" || formStatus === "success"}
+              className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100"
+            >
+              {formStatus === "loading" ? (
+                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ) : formStatus === "success" ? (
+                <>
+                  <CheckCircle2 className="w-5 h-5" />
+                  Message Sent!
+                </>
+              ) : formStatus === "error" ? (
+                <>
+                  <AlertCircle className="w-5 h-5" />
+                  Error Sending
+                </>
+              ) : (
+                <>
+                  <Send className="w-5 h-5" />
+                  Send Message
+                </>
+              )}
+            </button>
+            {formStatus === "success" && (
+               <p className="text-green-400 text-sm text-center mt-4 font-medium">Thank you! Your message has been sent successfully.</p>
+            )}
+            {formStatus === "error" && (
+               <p className="text-red-400 text-sm text-center mt-4 font-medium">Oops! Something went wrong. Please try again later.</p>
+            )}
+          </div>
+        </form>
 
         {/* Footer CTA */}
         <div className="mt-16 text-center">
@@ -118,3 +148,4 @@ export default function Contact() {
     </section>
   )
 }
+

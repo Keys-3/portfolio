@@ -17,11 +17,15 @@ export default function Education() {
   ]
 
   return (
-    <section id="education" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.23 0.11 275) 0%, oklch(0.25 0.10 285) 100%)", zIndex: 10}}>
+    <section id="education" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/docker.svg" alt="Docker" className="absolute top-8 right-8 w-32 h-32 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'bounce 7s ease-in-out infinite', zIndex: 0}} title="Docker" />
-        <img src="/git.svg" alt="Git" className="absolute bottom-8 left-8 w-24 h-24 object-contain opacity-43 blur-none hover:opacity-58 transition-opacity rounded-lg shadow-lg" style={{animation: 'orbit 6.5s ease-in-out infinite', zIndex: 0}} title="Git" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/docker.svg" alt="Docker" className="absolute top-[20%] right-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/git.svg" alt="Git" className="absolute bottom-[20%] left-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -66,3 +70,4 @@ export default function Education() {
     </section>
   )
 }
+

@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckCircle, ExternalLink, X } from "lucide-react"
+import { CheckCircle, ExternalLink, X, ChevronDown, ChevronUp } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 import * as Dialog from "@radix-ui/react-dialog"
@@ -8,9 +8,19 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation"
 
 export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
   const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const certificates = [
+    {
+      name: "GEN-AI CAMP",
+      issuer: "AlgoUniversity",
+      date: "08/13/2026",
+      duration: "Mentorship & Camp",
+      credentialId: "ALGO-GEN-AI",
+      credentialUrl: "#",
+      image: "/gen_ai_certificate.jpg",
+    },
     {
       name: "AWS Academy Cloud Foundations",
       issuer: "AWS Academy",
@@ -126,11 +136,15 @@ export default function Certificates() {
   ]
 
   return (
-    <section id="certificates" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.26 0.11 290) 0%, oklch(0.23 0.10 275) 100%)", zIndex: 10}}>
+    <section id="certificates" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/aws.svg" alt="AWS" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'orbit 7s ease-in-out infinite', zIndex: 0}} title="AWS" />
-        <img src="/react.svg" alt="React" className="absolute bottom-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'tilt 6s ease-in-out infinite', zIndex: 0}} title="React" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/aws.svg" alt="AWS" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/react.svg" alt="React" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -145,7 +159,7 @@ export default function Certificates() {
         </p>
 
         <div ref={containerRef} className={`grid md:grid-cols-2 gap-6 ${containerVisible ? "animate-stagger" : ""}`}>
-          {certificates.map((cert, index) => (
+          {certificates.slice(0, showAll ? certificates.length : 4).map((cert, index) => (
             <div
               key={index}
               className="group relative bg-background rounded-lg overflow-hidden border border-purple-400/40 hover:border-purple-400/60 hover:shadow-md hover:shadow-purple-500/20 transition-all duration-300 cursor-pointer story-emerge hover:scale-105"
@@ -206,12 +220,30 @@ export default function Certificates() {
             </div>
           ))}
         </div>
+
+        {certificates.length > 4 && (
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className="group flex items-center gap-2 px-6 py-3 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 rounded-full font-medium transition-all hover:scale-105 border border-purple-400/30 hover:border-purple-400/50"
+            >
+              {showAll ? "View Less" : "View More"}
+              {showAll ? (
+                <ChevronUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
+              ) : (
+                <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       <Dialog.Root open={!!selectedCert} onOpenChange={(open) => !open && setSelectedCert(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-50" />
           <Dialog.Content className="fixed left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] bg-background rounded-lg p-6 shadow-lg max-w-4xl w-[90vw] max-h-[90vh] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] z-50">
+            <Dialog.Title className="sr-only">Certificate Viewer</Dialog.Title>
+            <Dialog.Description className="sr-only">View the selected certificate.</Dialog.Description>
             <div className="relative w-full h-full flex items-center justify-center">
               {selectedCert && (
                 <Image
@@ -232,3 +264,4 @@ export default function Certificates() {
     </section>
   )
 }
+

@@ -8,27 +8,31 @@ export default function Achievements() {
   const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const achievements = [
     {
-      title: "SmartMines Development",
-      organization: "Team Project",
+      title: "LeetCode Problem Solver",
+      organization: "LeetCode",
       description:
-        "Collaborated with a team of five in the development of SmartMines, contributing to innovative mining technology solutions",
+        "Solved 350+ problems on LeetCode covering arrays, graphs, dynamic programming, and trees.",
       color: "from-amber-500/20 to-orange-600/20 border-amber-500/30",
     },
     {
-      title: "Aztec Project",
-      organization: "Team Project",
+      title: "Hackathon Competitor",
+      organization: "Various National Hackathons",
       description:
-        "Collaborated with a team of four in the development of Aztec, building scalable web applications with modern technologies",
+        "Participated in 15+ national hackathons, including Smart India Hackathon (SIH) and the SAP Hackathon, consistently reaching final evaluation rounds while coordinating with teammates and delivering technical presentations to industry judges.",
       color: "from-yellow-500/20 to-amber-600/20 border-yellow-500/30",
     },
   ]
 
   return (
-    <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.24 0.09 270) 0%, oklch(0.26 0.11 290) 100%)", zIndex: 10}}>
+    <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/mongodb.svg" alt="MongoDB" className="absolute top-8 right-8 w-32 h-32 object-contain opacity-50 blur-none hover:opacity-65 transition-opacity rounded-lg shadow-lg" style={{animation: 'wiggle 6.5s ease-in-out infinite', zIndex: 0}} title="MongoDB" />
-        <img src="/graphql.svg" alt="GraphQL" className="absolute bottom-8 left-8 w-24 h-24 object-contain opacity-45 blur-none hover:opacity-60 transition-opacity rounded-lg shadow-lg" style={{animation: 'bounce 5.5s ease-in-out infinite', zIndex: 0}} title="GraphQL" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/mongodb.svg" alt="MongoDB" className="absolute top-[20%] right-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/graphql.svg" alt="GraphQL" className="absolute bottom-[20%] left-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -63,3 +67,4 @@ export default function Achievements() {
     </section>
   )
 }
+

@@ -9,11 +9,15 @@ export default function About() {
   const { ref: skillsRef, isVisible: skillsVisible } = useScrollAnimation({ threshold: 0.2 })
 
   return (
-    <section id="about" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden" style={{background: "linear-gradient(180deg, oklch(0.22 0.12 260) 0%, oklch(0.23 0.11 275) 100%)", zIndex: 10}}>
+    <section id="about" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: 0}}>
-        <img src="/python.svg" alt="Python" className="absolute top-8 left-8 w-28 h-28 object-contain opacity-48 blur-none hover:opacity-63 transition-opacity rounded-lg shadow-lg" style={{animation: 'rotatePulse 6s ease-in-out infinite', zIndex: 0}} title="Python" />
-        <img src="/typescript.svg" alt="TypeScript" className="absolute bottom-8 right-8 w-24 h-24 object-contain opacity-45 blur-none hover:opacity-60 transition-opacity rounded-lg shadow-lg" style={{animation: 'wobble 5.5s ease-in-out infinite', zIndex: 0}} title="TypeScript" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+        {/* Blended Tech Icons as Background Graphics */}
+        <img src="/python.svg" alt="Python" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/typescript.svg" alt="TypeScript" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
       </div>
       
       <div className="max-w-6xl mx-auto relative z-10">
@@ -30,17 +34,14 @@ export default function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div ref={contentRef} className={`space-y-6 story-slideIn ${contentVisible ? "animate-visible" : ""}`}>
             <p className="text-lg text-muted-foreground leading-relaxed hover:text-foreground transition-colors">
-              To obtain a challenging position where I can utilize my skills in the given department and contribute to
-              the growth of the organization while gaining professional experience.
+              Computer Science undergraduate (B.Tech, 2027) with hands-on experience in full-stack web development, REST API design, 
+              and cloud fundamentals, delivering end-to-end projects that served 50+ real users.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I possess versatile skills in project management, problem-solving, and collaboration. I bring a fresh
-              perspective and strong commitment to quality and success, recognized for my adaptability and proactive
-              approach in delivering effective solutions.
+              Proficient in JavaScript, React.js, Node.js, MongoDB, and AWS, with a track record of presenting technical work at 15+ national hackathons.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Based in Delhi, India, I'm passionate about building innovative web applications and collaborating with
-              talented teams to create impactful digital solutions.
+              I am passionate about building innovative web applications and collaborating with talented teams to create impactful digital solutions.
             </p>
           </div>
 
@@ -77,3 +78,4 @@ export default function About() {
     </section>
   )
 }
+

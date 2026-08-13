@@ -55,11 +55,10 @@
   }
   body {
     @apply bg-background text-foreground;
-    background: linear-gradient(135deg, oklch(0.24 0.10 270) 0%, oklch(0.26 0.12 260) 25%, oklch(0.25 0.11 280) 50%, oklch(0.26 0.10 290) 75%, oklch(0.24 0.10 270) 100%);
+    background: linear-gradient(135deg, oklch(0.18 0.05 270) 0%, oklch(0.20 0.08 260) 100%);
     background-attachment: fixed;
     position: relative;
     overflow-x: hidden;
-    perspective: 1200px;
   }
   
   body::before {
@@ -70,13 +69,10 @@
     width: 100%;
     height: 100%;
     background-image: 
-      radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.20) 0%, transparent 50%),
-      radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.18) 0%, transparent 50%),
-      radial-gradient(circle at 50% 0%, rgba(147, 112, 255, 0.15) 0%, transparent 60%),
-      radial-gradient(circle at 10% 10%, rgba(124, 58, 255, 0.12) 0%, transparent 50%),
-      radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+      radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
   }
 }
 
@@ -258,50 +254,50 @@ html {
 }
 
 .story-reveal {
-  animation: storyReveal var(--animation-duration, 0.7s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyReveal 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-fadeIn {
-  animation: storyFadeIn var(--animation-duration, 0.7s) ease-out forwards;
+  animation: storyFadeIn 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-slideIn {
-  animation: storySlideIn var(--animation-duration, 0.7s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storySlideIn 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-scaleReveal {
-  animation: storyScaleReveal var(--animation-duration, 0.7s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyScaleReveal 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-walkIn {
-  animation: storyWalkIn var(--animation-duration, 0.8s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyWalkIn 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-flow {
-  animation: storyFlow var(--animation-duration, 0.7s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyFlow 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 .story-emerge {
-  animation: storyEmerge var(--animation-duration, 0.65s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyEmerge 0.4s ease-out forwards;
   animation-delay: var(--animation-delay, 0ms);
   opacity: 0;
 }
 
 /* Smooth stagger for storytelling - minimal delays */
 .animate-stagger > * {
-  animation: storyReveal 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation: storyReveal 0.4s ease-out forwards;
   opacity: 0;
 }
 
@@ -458,21 +454,21 @@ html {
 }
 @keyframes blob {
   0%, 100% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(1) rotate(0deg);
   }
   25% {
-    transform: translate(20px, -50px) scale(1.1);
+    transform: translate(30px, -40px) scale(1.05) rotate(8deg);
   }
   50% {
-    transform: translate(-20px, 20px) scale(0.9);
+    transform: translate(-30px, 30px) scale(0.95) rotate(-8deg);
   }
   75% {
-    transform: translate(50px, 50px) scale(1.05);
+    transform: translate(40px, 20px) scale(1.02) rotate(4deg);
   }
 }
 
 .animate-blob {
-  animation: blob 7s infinite;
+  animation: blob 15s infinite ease-in-out;
 }
 
 .animation-delay-2000 {

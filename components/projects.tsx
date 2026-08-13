@@ -1,12 +1,32 @@
 "use client"
 
-import { ExternalLink, Github } from "lucide-react"
+import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/useScrollAnimation"
+import { useState } from "react"
 
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false)
   const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
   const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
   const projects = [
+    {
+      title: "DarshanEase - Temple Booking Platform",
+      description: "Built a full-stack temple-booking platform supporting 3 user roles, handling auth flows, booking logic, and group transactions for 50+ concurrent users.",
+      technologies: ["React", "Vite", "Node.js", "MongoDB", "REST APIs", "JWT"],
+      link: "https://darshan-ease-kappa.vercel.app/",
+      github: "https://github.com/Keys-3/Darshan_Ease",
+      image: "/darshanease.png",
+      color: "from-orange-500/20 to-amber-600/20 border-orange-500/30",
+    },
+    {
+      title: "HyGrow - Smart Hydroponic Farm Management Platform",
+      description: "Cross-platform hydroponic farm management app with real-time monitoring across 6 sensor metrics streamed from ESP32 IoT devices.",
+      technologies: ["React Native", "Node.js", "Firebase", "ESP32 IoT"],
+      link: "https://hygrow-virid.vercel.app/dashboard",
+      github: "https://github.com/Keys-3/HYGROW",
+      image: "/hygrow.png",
+      color: "from-green-500/20 to-emerald-600/20 border-green-500/30",
+    },
     {
       title: "Aztec",
       description:
@@ -50,8 +70,17 @@ export default function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8" style={{background: "linear-gradient(180deg, oklch(0.25 0.10 285) 0%, oklch(0.24 0.09 270) 100%)"}}>
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      {/* Decorative Images */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
+        <img src="/react.svg" alt="React" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
+        <img src="/nodejs.svg" alt="Node" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
+        <img src="/typescript.svg" alt="TypeScript" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
+        <img src="/docker.svg" alt="Docker" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
+        <img src="/python.svg" alt="Python" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
           className={`text-4xl font-bold mb-4 text-balance story-reveal bg-gradient-to-r from-foreground to-cyan-400 bg-clip-text text-transparent ${titleVisible ? "animate-visible" : ""}`}
@@ -66,7 +95,7 @@ export default function Projects() {
           ref={containerRef}
           className={`grid md:grid-cols-2 gap-8 ${containerVisible ? "animate-stagger" : ""}`}
         >
-          {projects.map((project, index) => (
+          {projects.slice(0, showAll ? projects.length : 4).map((project, index) => (
             <div
               key={index}
               className={`group relative bg-background rounded-lg overflow-hidden border border-cyan-400/40 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 cursor-pointer story-scaleReveal hover:scale-105`}
@@ -123,6 +152,22 @@ export default function Projects() {
             </div>
           ))}
         </div>
+
+        {projects.length > 4 && (
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className="group flex items-center gap-2 px-6 py-3 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-full font-medium transition-all hover:scale-105 border border-cyan-400/30 hover:border-cyan-400/50"
+            >
+              {showAll ? "View Less" : "View More"}
+              {showAll ? (
+                <ChevronUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
+              ) : (
+                <ChevronDown className="w-5 h-5 group-hover:translate-y-1 transition-transform" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
