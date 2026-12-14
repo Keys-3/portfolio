@@ -137,16 +137,7 @@ export default function Certificates() {
 
   return (
     <section id="certificates" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
-        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
-        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
-        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
-        {/* Blended Tech Icons as Background Graphics */}
-        <img src="/aws.svg" alt="AWS" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
-        <img src="/react.svg" alt="React" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
-      </div>
-      
+
       <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
@@ -155,7 +146,7 @@ export default function Certificates() {
           Certificates & Achievements
         </h2>
         <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
-          Professional credentials and continuous learning milestones
+          Explore my coursework and credentials in cloud computing, AI and development.
         </p>
 
         <div ref={containerRef} className={`grid md:grid-cols-2 gap-6 ${containerVisible ? "animate-stagger" : ""}`}>
@@ -165,8 +156,8 @@ export default function Certificates() {
               className="group relative bg-background rounded-lg overflow-hidden border border-purple-400/40 hover:border-purple-400/60 hover:shadow-md hover:shadow-purple-500/20 transition-all duration-300 cursor-pointer story-emerge hover:scale-105"
             >
               {/* Image Container */}
-              <div
-                className="relative h-48 w-full overflow-hidden bg-muted"
+              <button type="button" aria-label={`Preview ${cert.name}`}
+                className="relative block h-48 w-full overflow-hidden bg-muted"
                 onClick={() => setSelectedCert(cert.image || "/placeholder.svg")}
               >
                 <Image
@@ -176,7 +167,7 @@ export default function Certificates() {
                   className="object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
+              </button>
 
               {/* Content */}
               <div className="relative z-10 p-6">
@@ -264,4 +255,3 @@ export default function Certificates() {
     </section>
   )
 }
-

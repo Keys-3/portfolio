@@ -2,16 +2,48 @@
 
 import { ExternalLink, Github, ChevronDown, ChevronUp } from "lucide-react"
 import { useScrollAnimation } from "@/hooks/useScrollAnimation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export default function Projects() {
+  const [filter, setFilter] = useState("All")
   const [showAll, setShowAll] = useState(false)
-  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({ threshold: 0.2 })
-  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation({ threshold: 0.1 })
+  const { ref: titleRef, isVisible: titleVisible } = useScrollAnimation({
+    threshold: 0.2,
+  })
+  const { ref: containerRef, isVisible: containerVisible } = useScrollAnimation(
+    { threshold: 0.1 },
+  )
+  useEffect(() => {
+    let frame = 0
+    function visit(event: Event) {
+      const id = (event as CustomEvent<number>).detail
+      setFilter("All")
+      setShowAll(true)
+      cancelAnimationFrame(frame)
+      // Let the expanded grid and its ScrollTrigger measurements settle first.
+      let passes = 3
+      function reveal() {
+        if (passes-- > 0) {
+          frame = requestAnimationFrame(reveal)
+          return
+        }
+        const card = document.getElementById("discovery-" + id)
+        card?.focus({ preventScroll: true })
+        card?.scrollIntoView({ block: "start" })
+      }
+      frame = requestAnimationFrame(reveal)
+    }
+    window.addEventListener("visit-project", visit)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("visit-project", visit)
+    }
+  }, [])
   const projects = [
     {
       title: "DarshanEase - Temple Booking Platform",
-      description: "Built a full-stack temple-booking platform supporting 3 user roles, handling auth flows, booking logic, and group transactions for 50+ concurrent users.",
+      description:
+        "Built a full-stack temple-booking platform supporting 3 user roles, handling auth flows, booking logic, and group transactions for 50+ concurrent users.",
       technologies: ["React", "Vite", "Node.js", "MongoDB", "REST APIs", "JWT"],
       link: "https://darshan-ease-kappa.vercel.app/",
       github: "https://github.com/Keys-3/Darshan_Ease",
@@ -20,7 +52,8 @@ export default function Projects() {
     },
     {
       title: "HyGrow - Smart Hydroponic Farm Management Platform",
-      description: "Cross-platform hydroponic farm management app with real-time monitoring across 6 sensor metrics streamed from ESP32 IoT devices.",
+      description:
+        "Cross-platform hydroponic farm management app with real-time monitoring across 6 sensor metrics streamed from ESP32 IoT devices.",
       technologies: ["React Native", "Node.js", "Firebase", "ESP32 IoT"],
       link: "https://hygrow-virid.vercel.app/dashboard",
       github: "https://github.com/Keys-3/HYGROW",
@@ -30,7 +63,7 @@ export default function Projects() {
     {
       title: "Aztec",
       description:
-        "A modern web application built with cutting-edge technologies. Showcasing full-stack development capabilities with responsive design and smooth user experience.",
+        "A responsive Next.js project using TypeScript for component logic and Tailwind CSS for layouts.",
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       link: "https://aztec-six.vercel.app",
       github: "https://github.com/Keys-3/Aztec",
@@ -50,7 +83,7 @@ export default function Projects() {
     {
       title: "ModernBank",
       description:
-        "An innovative banking frontend solution developed collaboratively. Features frontend design and looks for banking operations.",
+        "A collaborative project exploring how to present banking services in a React interface.",
       technologies: ["React", "Node.js"],
       link: "https://modern-bank-gold.vercel.app/",
       github: "https://github.com/Keys-3/Modern_bank",
@@ -58,9 +91,9 @@ export default function Projects() {
       color: "from-red-500/20 to-rose-600/20 border-red-500/30",
     },
     {
-      title: "Dummy_Webpage",
+      title: "React UI Playground",
       description:
-        "A frontend design developed by self. Features new react and node features that explores the frameworks in detail .",
+        "A personal playground for experimenting with React layouts and Node.js features.",
       technologies: ["React", "Node.js"],
       link: "https://dummy-website.vercel.app/",
       github: "https://github.com/Keys-3/Dummy-website",
@@ -69,17 +102,14 @@ export default function Projects() {
     },
   ]
 
+  const matches = projects.filter(
+    (p) => filter === "All" || p.technologies.includes(filter),
+  )
   return (
-    <section id="projects" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
-        <img src="/react.svg" alt="React" className="absolute top-[20%] left-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
-        <img src="/nodejs.svg" alt="Node" className="absolute bottom-[20%] right-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
-        <img src="/typescript.svg" alt="TypeScript" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
-        <img src="/docker.svg" alt="Docker" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
-        <img src="/python.svg" alt="Python" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
-      </div>
-
+    <section
+      id="projects"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
@@ -87,22 +117,46 @@ export default function Projects() {
         >
           Featured Projects
         </h2>
-        <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
-          Showcasing innovation and technical excellence
+        <p
+          className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}
+        >
+          Explore live demos and source code, from group bookings to real-time
+          sensor dashboards.
         </p>
 
+        <div className="filters">
+          {["All", "React", "Node.js", "TypeScript", "MongoDB", "Firebase"].map(
+            (tag) => (
+              <button
+                key={tag}
+                data-filter={tag}
+                aria-pressed={filter === tag}
+                onClick={() => {
+                  setFilter(tag)
+                  setShowAll(false)
+                }}
+              >
+                {tag}
+              </button>
+            ),
+          )}
+        </div>
         <div
+          key={filter}
           ref={containerRef}
           className={`grid md:grid-cols-2 gap-8 ${containerVisible ? "animate-stagger" : ""}`}
         >
-          {projects.slice(0, showAll ? projects.length : 4).map((project, index) => (
+          {matches.slice(0, showAll ? matches.length : 4).map((project) => (
             <div
-              key={index}
-              className={`group relative bg-background rounded-lg overflow-hidden border border-cyan-400/40 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 cursor-pointer story-scaleReveal hover:scale-105`}
+              key={project.title}
+              id={"discovery-" + projects.indexOf(project)}
+              tabIndex={-1}
+              className={`group relative bg-background rounded-lg overflow-hidden border border-cyan-400/40 hover:border-cyan-400/60 hover:shadow-md hover:shadow-cyan-500/20 transition-all duration-300 story-scaleReveal hover:scale-105`}
             >
               {/* Image Container */}
               <div className="relative aspect-video bg-muted-foreground/10 overflow-hidden border-b border-border/60">
                 <img
+                  loading="lazy"
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -112,14 +166,19 @@ export default function Projects() {
 
               {/* Content */}
               <div className="relative z-10 p-6">
-                <h3 className="text-xl font-semibold mb-2 group-hover:text-cyan-400 transition-colors">{project.title}</h3>
-                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">{project.description}</p>
+                <h3 className="text-xl font-semibold mb-2 group-hover:text-cyan-400 transition-colors">
+                  <small>Stop {projects.indexOf(project) + 1}</small>
+                  {project.title}
+                </h3>
+                <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
+                  {project.description}
+                </p>
 
                 {/* Tech Stack Tags */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.technologies.map((tech) => (
-                    <span 
-                      key={tech} 
+                    <span
+                      key={tech}
                       className="px-3 py-1 bg-cyan-500/20 text-cyan-300 text-xs font-medium rounded-full border border-cyan-400/40 group-hover:border-cyan-400/60 group-hover:bg-cyan-500/30 transition-all"
                     >
                       {tech}
@@ -135,7 +194,10 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-lg hover:shadow-lg hover:shadow-blue-500/30 transition-all hover:scale-105 text-sm font-medium group/btn"
                   >
-                    <ExternalLink size={16} className="group-hover/btn:translate-x-1 transition-transform" />
+                    <ExternalLink
+                      size={16}
+                      className="group-hover/btn:translate-x-1 transition-transform"
+                    />
                     View Live
                   </a>
                   <a
@@ -144,7 +206,10 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-muted/50 text-foreground rounded-lg hover:bg-blue-500/10 border border-blue-400/30 hover:border-blue-400/50 transition-all hover:scale-105 text-sm font-medium group/btn"
                   >
-                    <Github size={16} className="group-hover/btn:translate-x-1 transition-transform" />
+                    <Github
+                      size={16}
+                      className="group-hover/btn:translate-x-1 transition-transform"
+                    />
                     Code
                   </a>
                 </div>
@@ -153,7 +218,7 @@ export default function Projects() {
           ))}
         </div>
 
-        {projects.length > 4 && (
+        {matches.length > 4 && (
           <div className="mt-12 flex justify-center">
             <button
               onClick={() => setShowAll(!showAll)}

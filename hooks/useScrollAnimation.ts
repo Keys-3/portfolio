@@ -6,7 +6,7 @@ interface ScrollAnimationOptions {
   triggerOnce?: boolean
   delay?: number
   duration?: number
-  variant?: 
+  variant?:
     | "reveal"
     | "fadeIn"
     | "slideIn"
@@ -16,7 +16,9 @@ interface ScrollAnimationOptions {
     | "emerge"
 }
 
-export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
+export function useScrollAnimation<T extends HTMLElement = HTMLDivElement>(
+  options: ScrollAnimationOptions = {},
+) {
   const {
     threshold = 0.15,
     rootMargin = "-50px",
@@ -26,10 +28,8 @@ export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
     variant = "reveal",
   } = options
 
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<T>(null)
   const [isVisible, setIsVisible] = useState(false)
-  const [scrollProgress, setScrollProgress] = useState(0)
-
   useEffect(() => {
     if (!ref.current) return
 
@@ -47,7 +47,7 @@ export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
       {
         threshold: Array.isArray(threshold) ? threshold : [threshold],
         rootMargin,
-      }
+      },
     )
 
     observer.observe(ref.current)
@@ -55,37 +55,14 @@ export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
     return () => observer.disconnect()
   }, [threshold, rootMargin, triggerOnce])
 
-  // Smooth scroll progress tracking
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!ref.current) return
-
-      const rect = ref.current.getBoundingClientRect()
-      const elementTop = rect.top
-      const elementHeight = rect.height
-      const windowHeight = window.innerHeight
-
-      const progress = Math.max(
-        0,
-        Math.min(1, (windowHeight - elementTop) / (elementHeight + windowHeight))
-      )
-
-      setScrollProgress(progress)
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
   const animationClass = `story-${variant}`
 
   const style = {
     "--animation-delay": `${delay}ms`,
     "--animation-duration": `${duration}s`,
-    "--scroll-progress": scrollProgress,
   } as React.CSSProperties
 
-  return { ref, isVisible, animationClass, style, scrollProgress }
+  return { ref, isVisible, animationClass, style }
 }
 
 export function useParallax(speed: number = 0.3) {
@@ -134,7 +111,7 @@ export function useScrollCounter(end: number, duration: number = 2000) {
           setIsVisible(true)
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.5 },
     )
 
     observer.observe(ref.current)

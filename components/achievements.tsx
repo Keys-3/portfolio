@@ -25,16 +25,7 @@ export default function Achievements() {
 
   return (
     <section id="achievements" className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Decorative Images */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{zIndex: -1}}>
-        <img src="/react.svg" alt="React" className="absolute top-[60%] left-[80%] w-12 h-12 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "1s", zIndex: -1}} aria-hidden="true" />
-        <img src="/nodejs.svg" alt="Node" className="absolute top-[80%] left-[20%] w-10 h-10 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "3s", zIndex: -1}} aria-hidden="true" />
-        <img src="/docker.svg" alt="Docker" className="absolute top-[10%] left-[60%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "5s", zIndex: -1}} aria-hidden="true" />
-        {/* Blended Tech Icons as Background Graphics */}
-        <img src="/mongodb.svg" alt="MongoDB" className="absolute top-[20%] right-[10%] w-16 h-16 object-contain opacity-10 grayscale animate-blob" style={{zIndex: -1}} aria-hidden="true" />
-        <img src="/graphql.svg" alt="GraphQL" className="absolute bottom-[20%] left-[10%] w-14 h-14 object-contain opacity-10 grayscale animate-blob" style={{animationDelay: "2s", zIndex: -1}} aria-hidden="true" />
-      </div>
-      
+
       <div className="max-w-6xl mx-auto relative z-10">
         <h2
           ref={titleRef}
@@ -43,7 +34,7 @@ export default function Achievements() {
           Achievements
         </h2>
         <p className={`text-lg text-muted-foreground mb-12 story-fadeIn ${titleVisible ? "animate-visible" : ""}`}>
-          Milestones and collaborative successes
+          Algorithm practice and team competitions
         </p>
 
         <div ref={containerRef} className={`grid md:grid-cols-2 gap-8 ${containerVisible ? "animate-stagger" : ""}`}>
@@ -67,4 +58,3 @@ export default function Achievements() {
     </section>
   )
 }
-

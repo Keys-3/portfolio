@@ -1,13 +1,12 @@
-import type { Metadata } from 'next'
-import { Analytics } from '@vercel/analytics/next'
-import { ThemeProvider } from '@/components/theme-provider'
-import { Background3D } from '@/components/background-3d'
-import './globals.css'
+import type { Metadata } from "next"
+import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
 
 export const metadata: Metadata = {
-  title: 'My App',
-  description: 'Created by Myself',
-  generator: 'portfolio.app',
+  title: "Prithvi Singh Tanwar | Full Stack Developer",
+  description:
+    "Projects, experience and contact information for Prithvi Singh Tanwar, a full stack developer working with React, Node.js and PostgreSQL.",
+  generator: "portfolio.app",
 }
 
 export default function RootLayout({
@@ -18,11 +17,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="theme">
-          <Background3D />
-          {children}
-          <Analytics />
-        </ThemeProvider>
+        {children}
+        <Analytics />
       </body>
     </html>
   )
